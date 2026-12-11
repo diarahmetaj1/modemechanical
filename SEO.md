@@ -62,8 +62,14 @@ Changes made from the data:
 - Old WordPress portfolio pages (`/rt-portfolios/...`, e.g. the healthcare project) redirect to `/projects/`.
   The site makes no healthcare specialty claim; clinics are served like any other repair call.
 
+Keyword map (one main target per page, so pages don't compete):
+- Home, Repair, Installation, Maintenance, Projects, Contact: **New York City** ("HVAC contractor in
+  New York City", "AC & heating repair in New York City", ...). Schema lists New York City first,
+  with each area linked to its Wikipedia page.
+- Each area page: its own borough or county (Brooklyn, Queens, Manhattan, ...).
+
 Still to do (owner):
-- `www.modemechanical.com` shows up as its own site: in Vercel → Domains, redirect www to
+- `www.modemechanical.com` shows up as its own site: at your host, redirect www to
   `modemechanical.com`.
 - Turn on **Average position** in the Performance report and recheck in a month.
 - Google Business Profile and reviews drive the map results, which Search Console does not show.

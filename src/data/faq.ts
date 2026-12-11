@@ -1,6 +1,7 @@
 export interface Faq { q: string; a: string }
 
 export const homeFaq: Faq[] = [
+  { q: 'Do you serve all five boroughs of New York City?', a: 'Yes. We are based in Brooklyn and work across all five boroughs: Brooklyn, Queens, Manhattan, the Bronx and Staten Island, as well as Long Island and Westchester County. Emergency calls are answered 24/7 at (914) 223-3301.' },
   { q: 'Can a heat pump heat my home through a New York winter?', a: 'Yes, in most homes. Cold-climate heat pumps are built to keep heating in freezing weather. In older or draftier homes, some owners keep the existing boiler or furnace as backup for the coldest days. We look at your home’s insulation and heating needs before recommending a system.' },
   { q: 'Can you add air conditioning to a home without ductwork?', a: 'Yes. Ductless mini-splits use an outdoor unit and slim indoor units in each room, connected by small refrigerant lines, so no ductwork is needed. They cool in summer and also heat efficiently, so many homeowners use them for both.' },
   { q: 'When should I schedule maintenance?', a: 'It’s best to schedule HVAC maintenance at least once a year, ideally in the spring for air conditioners and fall for heating systems. Regular service from our certified HVAC technicians helps prevent breakdowns, improves energy efficiency, and extends the life of your system.' },

@@ -14,7 +14,7 @@ import Footer from '../components/Footer.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import Assistant from '../components/Assistant.astro';
 import { business, profiles, services } from '../data/site';
-import { BUSINESS_ID, websiteSchema } from '../data/schema';
+import { BUSINESS_ID, areasServed, websiteSchema } from '../data/schema';
 import type { PageSeo } from '../data/seo';
 
 interface Props {
@@ -62,7 +62,7 @@ const businessSchema = {
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '08:00', closes: '20:00',
   }],
-  areaServed: business.areaServed.map((name) => ({ '@type': 'Place', name })),
+  areaServed: areasServed,
   contactPoint: [{
     '@type': 'ContactPoint', contactType: 'emergency service', telephone: '+1-914-223-3301', areaServed: 'US-NY',
     hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },

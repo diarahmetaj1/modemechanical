@@ -6,6 +6,27 @@ export const BUSINESS_ID = `${business.url}/#business`;
 
 const provider = { '@type': 'HVACBusiness', '@id': BUSINESS_ID, name: business.name };
 
+/** Wikipedia pages that pin each service area to one real place, so "Queens" or "Long Island"
+ *  can't be read as somewhere else. */
+const WIKIPEDIA: Record<string, string> = {
+  'New York City': 'https://en.wikipedia.org/wiki/New_York_City',
+  Brooklyn: 'https://en.wikipedia.org/wiki/Brooklyn',
+  Queens: 'https://en.wikipedia.org/wiki/Queens',
+  Manhattan: 'https://en.wikipedia.org/wiki/Manhattan',
+  'The Bronx': 'https://en.wikipedia.org/wiki/The_Bronx',
+  'Staten Island': 'https://en.wikipedia.org/wiki/Staten_Island',
+  'Long Island': 'https://en.wikipedia.org/wiki/Long_Island',
+  'Westchester County': 'https://en.wikipedia.org/wiki/Westchester_County,_New_York',
+};
+
+/** One service area as schema.org data. */
+export function place(name: string) {
+  return { '@type': name === 'New York City' ? 'City' : 'Place', name, ...(WIKIPEDIA[name] ? { sameAs: WIKIPEDIA[name] } : {}) };
+}
+
+/** Everywhere the business works: New York City first, then each borough and nearby area. */
+export const areasServed = [place('New York City'), ...business.areaServed.map(place)];
+
 /** A service page or an area page: what is offered, where, and by whom. */
 export function serviceSchema({ name, description, path, area }: { name: string; description: string; path: string; area?: string }) {
   return {
@@ -16,9 +37,7 @@ export function serviceSchema({ name, description, path, area }: { name: string;
     description,
     url: new URL(path, business.url).href,
     provider,
-    areaServed: area
-      ? { '@type': 'Place', name: area }
-      : business.areaServed.map((n) => ({ '@type': 'Place', name: n })),
+    areaServed: area ? place(area) : areasServed,
   };
 }
 

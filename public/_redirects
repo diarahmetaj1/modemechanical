@@ -13,6 +13,8 @@
 /installation/              /hvac-installation/     301
 /maintenance/               /hvac-maintenance/      301
 /repair/                    /hvac-repair/           301
+/rt-portfolios/             /projects/              301
+/rt-portfolios/*            /projects/              301
 /ductless-mini-splits/      /hvac-installation/     301
 /heat-pumps/                /hvac-installation/     301
 /areas/                     /service-areas/         301

@@ -80,15 +80,16 @@ export const areas: Area[] = [
     slug: 'manhattan',
     name: 'Manhattan',
     inName: 'in Manhattan',
-    title: 'Manhattan HVAC Repair & Installation, NYC | Mode Mechanical',
-    description: 'HVAC repair and installation for Manhattan apartments, condos, offices and retail: PTAC, ductless, VRF and split systems. 24/7 service. Call (914) 223-3301.',
-    h1: 'HVAC Repair and Installation in Manhattan',
+    title: 'Mini-Split & HVAC Repair in Manhattan | Mode Mechanical',
+    description: 'Manhattan HVAC contractor for mini-split, PTAC, VRF and AC repair and installation in apartments, condos, offices and retail. 24/7 service. Call (914) 223-3301.',
+    h1: 'HVAC Contractor in Manhattan: Mini-Split, AC and Heating Repair',
     lede: 'Apartments, condos, offices and retail spaces — planned around building rules, access and working hours.',
     summary: 'Apartments, condos, offices and retail',
     neighborhoods: ['Lower Manhattan', 'Tribeca', 'SoHo', 'Greenwich Village', 'Chelsea', 'Midtown', 'Murray Hill', 'Upper East Side', 'Upper West Side', 'Harlem', 'Washington Heights', 'Inwood'],
     intro: [
       'Manhattan HVAC work is as much about logistics as equipment. Most buildings have rules on working hours, elevator use and where outdoor units can go, so every job starts with a plan that fits the building.',
       'We work on the systems Manhattan buildings actually use — through-wall PTACs, fan coils, ductless mini-splits, VRF systems and split systems for offices and storefronts.',
+      'For ductless mini-splits, we repair units that stop cooling or heating, leak water indoors, freeze up or show a blinking error code, on the major brands including Mitsubishi Electric, Daikin, Fujitsu and LG.',
     ],
     buildings: [
       { title: 'Pre-war apartments', text: 'Steam heat and window or through-wall AC are the norm. Ductless mini-splits are a quieter, more efficient upgrade where the building allows an outdoor unit.' },
@@ -99,6 +100,8 @@ export const areas: Area[] = [
     faq: [
       { q: 'Can you replace a through-wall (PTAC) unit in my apartment?', a: 'Yes. In many cases a new unit fits the existing wall sleeve; if the sleeve size has changed, we’ll tell you the options before ordering anything.' },
       { q: 'Do you work in offices and commercial spaces?', a: 'Yes. We install and repair split systems, ductless and VRF systems in offices and retail spaces, and can schedule noisy or disruptive work outside your business hours.' },
+      { q: 'My mini-split is blinking and not cooling. Can you fix it?', a: 'Usually, yes. A blinking light is the unit’s error code. Common causes are a dirty filter or coil, a blocked condensate drain, low refrigerant from a leak, or a failed sensor or control board. We read the code, find the cause and give you a price before any repair.' },
+      { q: 'Why is my mini-split leaking water inside?', a: 'Most often the condensate drain line or pump is blocked, or a dirty coil is freezing and then dripping as it thaws. Turn the unit off to avoid water damage and call us. Clearing the drain and cleaning the unit usually fixes it.' },
     ],
   },
   {
@@ -181,14 +184,14 @@ export const areas: Area[] = [
     name: 'Westchester County',
     inName: 'in Westchester County',
     title: 'Westchester HVAC Repair & Installation | Mode Mechanical',
-    description: 'Heating, AC and ductless mini-split installation and repair for older and newer homes across Westchester County, NY. Licensed HVAC team. Call (914) 223-3301.',
+    description: 'Heating, AC, ductless mini-split and thermostat repair and installation for older and newer homes across Westchester County, NY. Call (914) 223-3301 today.',
     h1: 'HVAC Installation and Repair in Westchester County',
     lede: 'Heating and cooling for older homes and newer houses across Westchester County. Call to confirm we cover your town.',
     summary: 'Older homes, larger houses and renovations',
     neighborhoods: ['Yonkers', 'Mount Vernon', 'New Rochelle', 'Pelham', 'Larchmont', 'Mamaroneck', 'Scarsdale', 'White Plains', 'Eastchester', 'Bronxville', 'Hastings-on-Hudson', 'Tarrytown'],
     intro: [
       'Many Westchester homes are older Tudors, colonials and Victorians heated by boilers and radiators, with no ductwork for air conditioning. Newer and renovated houses often have central air and zoned systems.',
-      'We add cooling without tearing into plaster walls, repair and maintain heating systems, and install heat pumps that heat and cool in one system. Not sure we reach your town? Call and we’ll tell you.',
+      'We add cooling without tearing into plaster walls, repair and maintain heating systems, repair or replace thermostats, and install heat pumps that heat and cool in one system. Not sure we reach your town? Call and we’ll tell you.',
     ],
     buildings: [
       { title: 'Older homes with radiators', text: 'Ductless or small-duct high-velocity systems add central-style cooling while keeping the original walls and radiators intact.' },
@@ -198,6 +201,7 @@ export const areas: Area[] = [
     ],
     faq: [
       { q: 'How do I add air conditioning to an older home with radiators?', a: 'The two common options are ductless mini-splits, with an indoor unit in each room, and small-duct high-velocity systems that run flexible tubes through closets and attics. Both avoid opening up walls, and we’ll recommend the one that suits your layout.' },
+      { q: 'Do you repair or replace thermostats in Westchester County homes?', a: 'Yes. If yours is blank, won’t hold the set temperature or doesn’t turn the heat or AC on, we check the wiring, power and the system itself before replacing anything. We can also install a new programmable or smart model that is compatible with your system.' },
       { q: 'Do you cover my town?', a: 'Call (914) 223-3301 with your town or ZIP code and we’ll tell you right away whether it’s in our service area.' },
     ],
   },

@@ -48,6 +48,26 @@ once Google has enough visits; lab scores above are the best predictor until the
 5. **Google Business Profile:** website link `https://modemechanical.com/`, hours 08:00–20:00,
    service areas, and the address hidden (service-area business).
 
+## Search Console notes (December 2026, last 28 days)
+
+12 clicks, 1.1K impressions, impressions rising from about 15 to 85 a day since mid-November.
+Area pages get most impressions (Manhattan 197, Westchester 93, Brooklyn 90) but no clicks yet,
+which usually means they rank on page 2 or lower; new pages take a few months to climb.
+
+Changes made from the data:
+- Manhattan page targets its top search, "mini split repair manhattan", and "manhattan hvac contractor"
+  (title, H1, description, a paragraph and two mini-split FAQs).
+- Westchester page covers "thermostat repair westchester county ny" (description, text, FAQ).
+- Home page title "HVAC Contractor in Brooklyn, New York", for "hvac contractors / companies in new york".
+- Old WordPress portfolio pages (`/rt-portfolios/...`, e.g. the healthcare project) redirect to `/projects/`.
+  The site makes no healthcare specialty claim; clinics are served like any other repair call.
+
+Still to do (owner):
+- `www.modemechanical.com` shows up as its own site: in Vercel → Domains, redirect www to
+  `modemechanical.com`.
+- Turn on **Average position** in the Performance report and recheck in a month.
+- Google Business Profile and reviews drive the map results, which Search Console does not show.
+
 ## Backlink strategy
 
 For a local contractor, links from relevant local and industry sites, and consistent listings, matter

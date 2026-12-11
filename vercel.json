@@ -7,6 +7,16 @@
   },
   "redirects": [
     {
+      "source": "/rt-portfolios",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/rt-portfolios/:path*",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
       "source": "/services",
       "destination": "/",
       "permanent": true

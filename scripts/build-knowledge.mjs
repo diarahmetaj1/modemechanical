@@ -14,7 +14,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 // Most general pages first, so shared blocks are kept on the page where they belong.
 const PAGES = [
-  '/', '/hvac-repair/', '/hvac-installation/', '/hvac-maintenance/', '/about-us/', '/projects/', '/contact/',
+  '/', '/hvac-repair/', '/boiler-repair/', '/hvac-installation/', '/hvac-maintenance/', '/about-us/', '/projects/', '/contact/',
   '/service-areas/', '/hvac-brooklyn-ny/', '/hvac-queens-ny/', '/hvac-manhattan-ny/', '/hvac-bronx-ny/',
   '/hvac-staten-island-ny/', '/hvac-long-island-ny/', '/hvac-westchester-ny/',
 ];
@@ -206,7 +206,7 @@ ${facts}
 
 ## Services
 
-${group(['/hvac-repair/', '/hvac-installation/', '/hvac-maintenance/'])}
+${group(['/hvac-repair/', '/boiler-repair/', '/hvac-installation/', '/hvac-maintenance/'])}
 
 ## Service areas
 

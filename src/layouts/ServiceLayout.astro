@@ -1,6 +1,6 @@
 ---
-// Shared structure for Installation, Maintenance and Repair:
-// banner → sidebar + main content → CTA.
+// Shared structure for the service pages (Installation, Maintenance, Repair, Boiler Repair):
+// banner → sidebar + main content → CTA. A page can give the CTA its own title (ctaTitle) and text (slot "cta").
 import BaseLayout from './BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
 import ServiceSidebar from '../components/ServiceSidebar.astro';
@@ -8,8 +8,8 @@ import CtaBox from '../components/CtaBox.astro';
 import { business } from '../data/site';
 import { areas, areaHref } from '../data/areas';
 import type { PageSeo } from '../data/seo';
-interface Props { seo: PageSeo; crumb: string; path: string; lede?: string; extraSchema?: Record<string, unknown>[]; showAreas?: boolean }
-const { seo, crumb, path, lede, extraSchema, showAreas = true } = Astro.props;
+interface Props { seo: PageSeo; crumb: string; path: string; lede?: string; extraSchema?: Record<string, unknown>[]; showAreas?: boolean; ctaTitle?: string }
+const { seo, crumb, path, lede, extraSchema, showAreas = true, ctaTitle } = Astro.props;
 const service = crumb.replace(/^HVAC /, '').toLowerCase();
 ---
 <BaseLayout seo={seo} breadcrumb={[{ name: crumb, path }]} extraSchema={extraSchema}>
@@ -36,7 +36,7 @@ const service = crumb.replace(/^HVAC /, '').toLowerCase();
       </div>
     </div>
   </section>
-  <CtaBox />
+  {Astro.slots.has('cta') ? <CtaBox title={ctaTitle}><slot name="cta" /></CtaBox> : <CtaBox title={ctaTitle} />}
 </BaseLayout>
 <style>
   .svc { display: grid; grid-template-columns: 280px 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }

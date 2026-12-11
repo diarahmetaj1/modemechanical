@@ -75,3 +75,24 @@ export const installationFeatures: Feature[] = [
   { title: 'Manufacturer Warranty', text: 'Every new system is backed by its manufacturer warranty.', icon: 'award' },
 ];
 
+
+// Boiler repair page: common problems (title + usual cause) and reasons to choose us.
+export const boilerProblems: Feature[] = [
+  { title: 'No heat at all', text: 'a tripped safety control such as the low-water cutoff, or the emergency switch, which often sits at the top of the basement stairs and looks like a light switch. A failed igniter, thermocouple or thermostat can do it too.' },
+  { title: 'Some radiators cold, others hot', text: 'in steam systems, an air vent stuck shut so steam can’t push the air out; in hot-water systems, air trapped in the radiators or a weak circulator pump.' },
+  { title: 'Banging, clanking or hammering pipes', text: 'water hammer: condensate trapped in a radiator that has lost its pitch or in a sagging pipe, a steam valve left partly open, or too much water in the boiler.' },
+  { title: 'Boiler turning on and off constantly', text: 'on steam boilers, often a pressure control set too high or a clogged pigtail tube; on any boiler, a faulty thermostat or a boiler too big for the building.' },
+  { title: 'Water leaking around the boiler', text: 'a relief valve that keeps opening, a leaking valve or fitting, a failed pump seal, or, more seriously, a cracked boiler section.' },
+  { title: 'Boiler losing water or shutting off on low water', text: 'steam escaping through failed vents or leaks in the piping, or an automatic water feeder that has failed. Never add water to a hot boiler that has run dry: turn it off and call us.' },
+  { title: 'Pressure too high or relief valve dripping', text: 'on hot-water systems, usually a waterlogged expansion tank or a fill valve letting in too much water.' },
+  { title: 'Pilot goes out or the burner locks out', text: 'a worn thermocouple or flame sensor, a dirty burner, or a draft problem in the chimney or flue, which is also a safety issue.' },
+];
+
+export const boilerFeatures: Feature[] = [
+  { title: '24/7 emergency boiler repair', text: 'No heat can’t wait for Monday. We answer emergency calls day and night, every day.', icon: 'siren' },
+  { title: 'Written price before any work', text: 'You see the diagnosis and the cost in writing and decide before we start. No surprise invoice.', icon: 'priceBadge' },
+  { title: 'Steam and hot-water experience', text: 'Steam boiler repair is everyday work for us: one-pipe and two-pipe steam, hot-water radiators and baseboard.', icon: 'wrench' },
+  { title: 'Licensed technicians', text: 'We diagnose the actual fault instead of swapping parts until something happens to fix it.', icon: 'hardHat' },
+  { title: 'Same-day or next-day service', text: 'In most cases we can be there the same day or the next day, and no-heat emergencies come first.', icon: 'calendarClock' },
+  { title: 'Based in Brooklyn', text: 'Tight cellars, old piping, co-op boards and NYC heat-season rules are part of everyday work for us.', icon: 'pin' },
+];

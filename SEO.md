@@ -8,7 +8,7 @@ any mistake.
 
 | Item | Status | Where / how it's enforced |
 | --- | --- | --- |
-| sitemap.xml | `/sitemap.xml` lists the 16 indexable pages at their canonical URLs; the 404 page is left out. Old addresses (`/sitemap_index.xml`, `/sitemap-index.xml`, `/sitemap-0.xml`) redirect to it. | `src/pages/sitemap.xml.ts`; verify fails if a page is missing or extra |
+| sitemap.xml | `/sitemap.xml` lists the 17 indexable pages at their canonical URLs; the 404 page is left out. Old addresses (`/sitemap_index.xml`, `/sitemap-index.xml`, `/sitemap-0.xml`) redirect to it. | `src/pages/sitemap.xml.ts`; verify fails if a page is missing or extra |
 | robots.txt | Every crawler allowed, AI search crawlers named, `/api/` kept out, sitemap line. | `public/robots.txt`; verified |
 | noindex | Only the 404 page is `noindex`; every other page is `index, follow`. | `BaseLayout` `noindex` prop; verified both ways |
 | Meta titles | Unique, 50–60 characters (counted as shown, so `&` is one), keyword + location + brand. | `src/data/seo.ts`, `src/data/areas.ts`; verified |
@@ -67,6 +67,16 @@ Keyword map (one main target per page, so pages don't compete):
   New York City", "AC & heating repair in New York City", ...). Schema lists New York City first,
   with each area linked to its Wikipedia page.
 - Each area page: its own borough or county (Brooklyn, Queens, Manhattan, ...).
+- `/boiler-repair/`: "boiler repair Brooklyn" and NYC (emergency, steam, "boiler not working", boiler service).
+  Repair links to it, and it links back to Repair, Maintenance, Installation and the area pages.
+
+Service pages follow one structure (from the service-page brief): opening → common problems with
+causes → why choose us → process (diagnosis first, written price, clean work) → building-specific
+notes → service areas → FAQ (FAQPage schema) → call to action. Repair, Installation, Maintenance and
+Boiler Repair all have the process steps (`src/data/process.ts`) and an FAQ (`src/data/faq.ts`).
+To add another service page, write it the same way, but only for a real service with its own
+content: near-copies of one page for each borough count as doorway pages and can hurt the site.
+Not claimed until confirmed by the owner: "insured" (only "licensed" is stated).
 
 Still to do (owner):
 - `www.modemechanical.com` shows up as its own site: at your host, redirect www to

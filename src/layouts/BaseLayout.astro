@@ -73,7 +73,7 @@ const businessSchema = {
     '@type': 'OfferCatalog', name: 'HVAC services',
     itemListElement: services.map((sv) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: `HVAC ${sv.label}`, description: sv.text, url: new URL(sv.href, site).href },
+      itemOffered: { '@type': 'Service', name: sv.name, description: sv.text, url: new URL(sv.href, site).href },
     })),
   },
   sameAs: [business.facebook, business.instagram, ...profiles.map((p) => p.href)],

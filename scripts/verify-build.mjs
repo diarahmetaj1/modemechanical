@@ -5,7 +5,7 @@ import { readFile, stat } from 'node:fs/promises';
 const pages = [
   '/', '/about-us/', '/hvac-installation/', '/hvac-maintenance/', '/hvac-repair/', '/projects/', '/contact/',
   '/service-areas/', '/hvac-brooklyn-ny/', '/hvac-queens-ny/', '/hvac-manhattan-ny/', '/hvac-bronx-ny/', '/hvac-staten-island-ny/', '/hvac-long-island-ny/', '/hvac-westchester-ny/',
-  '/privacy-policy/',
+  '/privacy-policy/', '/boiler-repair/',
 ];
 const dist = new URL('../dist/', import.meta.url);
 let failures = 0;
@@ -17,7 +17,7 @@ const resolves = (url) => {
   const path = decodeURI(url.split('#')[0].split('?')[0]);
   return exists(path.endsWith('/') ? path + 'index.html' : path);
 };
-const SERVICE_PAGES = ['/hvac-repair/', '/hvac-installation/', '/hvac-maintenance/'];
+const SERVICE_PAGES = ['/hvac-repair/', '/boiler-repair/', '/hvac-installation/', '/hvac-maintenance/'];
 const pagesHtml = {};
 for (const page of pages) pagesHtml[page] = await readFile(new URL('.' + page + 'index.html', dist), 'utf8');
 const idsOf = (page) => new Set([...pagesHtml[page].matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));

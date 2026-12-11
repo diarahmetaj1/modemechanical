@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 const FREE_PORT = 4455;
 const AI_PORT = 4456;
 const PAGES = [
-  '/', '/about-us/', '/hvac-installation/', '/hvac-maintenance/', '/hvac-repair/', '/projects/', '/contact/', '/service-areas/',
+  '/', '/about-us/', '/hvac-installation/', '/hvac-maintenance/', '/hvac-repair/', '/boiler-repair/', '/projects/', '/contact/', '/service-areas/',
   '/hvac-brooklyn-ny/', '/hvac-queens-ny/', '/hvac-manhattan-ny/', '/hvac-bronx-ny/', '/hvac-staten-island-ny/', '/hvac-long-island-ny/', '/hvac-westchester-ny/',
 ];
 

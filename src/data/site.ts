@@ -25,9 +25,10 @@ export const bookingUrl: string = booking || '/contact/';
 export const bookingIsExternal = Boolean(booking);
 
 export const services = [
-  { label: 'Installation', href: '/hvac-installation/', text: 'Central air, furnaces, boilers and heat pumps, sized to the building and installed to code.' },
-  { label: 'Maintenance', href: '/hvac-maintenance/', text: 'Annual tune-ups that keep systems efficient and catch problems before they become breakdowns.' },
-  { label: 'Repair', href: '/hvac-repair/', text: 'AC and heating repair with a written price before any work starts, and 24/7 emergency service.' },
+  { label: 'Installation', name: 'HVAC Installation', href: '/hvac-installation/', text: 'Central air, furnaces, boilers and heat pumps, sized to the building and installed to code.' },
+  { label: 'Maintenance', name: 'HVAC Maintenance', href: '/hvac-maintenance/', text: 'Annual tune-ups that keep systems efficient and catch problems before they become breakdowns.' },
+  { label: 'Repair', name: 'HVAC Repair', href: '/hvac-repair/', text: 'AC and heating repair with a written price before any work starts, and 24/7 emergency service.' },
+  { label: 'Boiler Repair', name: 'Boiler Repair', href: '/boiler-repair/', text: 'Steam and hot-water boilers: no heat, banging pipes, leaks and low-water shutdowns, 24/7.' },
 ];
 
 /** Review and listing profiles that are filled in (Google Maps, Yelp). */

@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { areas, areaHref } from '../data/areas';
 
 const PAGES = [
-  '/', '/hvac-repair/', '/hvac-installation/', '/hvac-maintenance/', '/service-areas/',
+  '/', '/hvac-repair/', '/boiler-repair/', '/hvac-installation/', '/hvac-maintenance/', '/service-areas/',
   ...areas.map(areaHref), '/projects/', '/about-us/', '/contact/',
   '/privacy-policy/',
 ];

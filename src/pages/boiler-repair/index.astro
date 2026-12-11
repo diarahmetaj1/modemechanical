@@ -1,0 +1,95 @@
+---
+// Boiler repair (Brooklyn first, all of New York City). Section order follows the service-page brief:
+// opening → common problems → why us → process → Brooklyn buildings → service areas → FAQ → call to action.
+// Keep every claim true: no prices, response times or guarantees beyond what the business confirmed.
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FaqAccordion from '../../components/islands/FaqAccordion';
+import { seo } from '../../data/seo';
+import { serviceSchema } from '../../data/schema';
+import { boilerFeatures, boilerProblems } from '../../data/features';
+import { boilerFaq } from '../../data/faq';
+import { boilerSteps } from '../../data/process';
+import { business } from '../../data/site';
+import { areas, areaHref } from '../../data/areas';
+const page = seo.boiler;
+const path = '/boiler-repair/';
+const service = serviceSchema({ name: 'Boiler Repair', description: page.description, path });
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: boilerFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const brooklyn = areas.find((a) => a.home);
+const others = areas.filter((a) => !a.home);
+---
+<ServiceLayout seo={page} crumb="Boiler Repair" path={path} showAreas={false} extraSchema={[service, faqSchema]}
+  lede="No heat, banging pipes or a boiler that keeps shutting off? 24/7 emergency service and a written price before any work starts."
+  ctaTitle="Boiler Not Working? We’re Available 24/7">
+  <section class="blinks">
+    <p class="lead">When your boiler is not working, the whole house feels it: cold radiators, no heat on a January night, and in many buildings no hot water either. Mode Mechanical provides boiler repair in Brooklyn and across New York City, with emergency boiler repair 24/7 at <a href={business.phoneHref}>{business.phoneDisplay}</a>.</p>
+    <p>Much of Brooklyn still heats with steam or hot-water boilers feeding cast-iron radiators, in brownstones, pre-war co-ops, walk-ups and mixed-use buildings. These are the systems we work on all winter, so we know where they usually fail: controls, water level, air vents and venting.</p>
+    <p>A licensed technician finds the actual cause first. You get a written price before any work starts, and in most cases we can be there the same day or the next day. Furnace or AC trouble? See <a href="/hvac-repair/">HVAC repair</a>.</p>
+  </section>
+
+  <section>
+    <h2>Common Boiler Problems We Fix</h2>
+    <ul class="bprob">
+      {boilerProblems.map((p) => (
+        <li data-reveal="fade-up">
+          <h3>{p.title}</h3>
+          <p><strong>Usual cause:</strong> {p.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="bsafe"><strong>Smell gas or hear a carbon monoxide alarm?</strong> Leave the building now and call 911 or your gas utility from outside. Call us once everyone is safe.</p>
+  </section>
+
+  <section>
+    <h2>Why Choose Mode Mechanical for Boiler Repair in Brooklyn</h2>
+    <FeatureGrid items={boilerFeatures} cols={2} />
+  </section>
+
+  <section>
+    <h2>Our Boiler Repair Process</h2>
+    <ProcessSteps steps={boilerSteps} />
+  </section>
+
+  <section class="blinks">
+    <h2>Boilers in Brooklyn Buildings: What’s Different</h2>
+    <ul class="bnotes">
+      <li><strong>Brownstones and row houses.</strong> Many still run on their original one-pipe steam system, and steam boiler repair there often comes down to air vents, valve positions or radiator pitch rather than a new boiler.</li>
+      <li><strong>Co-ops and condos.</strong> The boiler usually belongs to the building, so we coordinate access with the super or managing agent. If a replacement is needed, tell us early and we’ll plan it around the board’s requirements.</li>
+      <li><strong>Apartment and mixed-use buildings.</strong> From October 1 to May 31, New York City requires at least 68°F indoors between 6 AM and 10 PM when it is below 55°F outside, and at least 62°F overnight, plus hot water at 120°F all year. For owners, a boiler that is down is a legal problem, not just a comfort one.</li>
+      <li><strong>Tight cellars and old piping.</strong> Narrow stairs, low ceilings and decades-old pipes are normal here. Older pipe insulation can contain asbestos: it has to be tested, and handled by a licensed abatement contractor, before anyone disturbs it. We’ll tell you if a repair would touch it.</li>
+      <li><strong>Chimneys and venting.</strong> Old masonry chimneys can cause draft problems that shut a boiler down or spill exhaust into the cellar, so we check venting on every diagnosis.</li>
+    </ul>
+    <p>The best way to avoid most of these calls is an <a href="/hvac-maintenance/">annual boiler service</a> before heating season. When repair no longer makes sense, we also <a href="/hvac-installation/">install new boilers and heat pumps</a>.</p>
+  </section>
+
+  <section class="blinks">
+    <h2>Boiler Repair Across Brooklyn and New York City</h2>
+    <p>We’re based in <a href={brooklyn ? areaHref(brooklyn) : '/service-areas/'}>Brooklyn</a> and handle boiler repair across the borough, from single-family brownstones to large apartment buildings.</p>
+    <p>We also repair boilers {others.map((a, i) => <>{i > 0 && (i === others.length - 1 ? ' and ' : ', ')}<a href={areaHref(a)}>{a.inName}</a></>)}. See all <a href="/service-areas/">service areas</a>, or call <a href={business.phoneHref}>{business.phoneDisplay}</a> to check your address.</p>
+  </section>
+
+  <section>
+    <h2>Boiler Repair Questions</h2>
+    <FaqAccordion client:visible items={boilerFaq} />
+  </section>
+
+  <Fragment slot="cta">
+    <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a> any time, day or night, for emergency boiler repair in Brooklyn and across New York City. You’ll get a written price before any work starts. Not an emergency? Book a repair or an annual boiler service online.</p>
+  </Fragment>
+</ServiceLayout>
+<style>
+  .bprob { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .bprob li { max-width: none; padding: 20px 22px; border-radius: var(--radius-md); background: var(--paper); box-shadow: inset 3px 0 0 var(--warm); }
+  .bprob h3 { font-size: 1.1rem; margin: 0 0 6px; }
+  .bprob p { margin: 0; font-size: .97rem; }
+  .bsafe { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius-md); background: var(--blush); color: var(--ink); }
+  .bnotes { display: grid; gap: 12px; }
+  .blinks a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .bnotes strong { color: var(--ink); }
+  @media (max-width: 700px) { .bprob { grid-template-columns: 1fr; } }
+</style>

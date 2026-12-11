@@ -1,0 +1,26 @@
+---
+// "Our process" for service pages: numbered steps from the first call to the finished job.
+// The visible number is decorative: the ordered list already gives screen readers the step count.
+import type { Step } from '../data/process';
+interface Props { steps: Step[] }
+const { steps } = Astro.props;
+---
+<ol class="psteps">
+  {steps.map((s, i) => (
+    <li data-reveal="fade-up" style={`--reveal-delay:${i * 0.08}s`}>
+      <span class="psteps__n" aria-hidden="true">{i + 1}</span>
+      <div>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .psteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .psteps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 20px 22px; border-radius: var(--radius-md); background: var(--paper); max-width: none; }
+  .psteps__n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 720; font-size: 1.2rem; }
+  .psteps li:nth-child(even) .psteps__n { background: var(--cool-deep); }
+  .psteps h3 { margin: 6px 0 4px; font-size: 1.15rem; }
+  .psteps p { margin: 0; }
+</style>

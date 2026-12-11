@@ -8,7 +8,7 @@ const page = (url: string) => knowledge.pages.find((p) => p.url === url)!.conten
 describe('knowledge pack (what the assistant can ground answers in)', () => {
   it('covers every public page', () => {
     expect(knownPages.map((p) => p.url).sort()).toEqual([
-      '/', '/about-us/', '/contact/', '/hvac-bronx-ny/', '/hvac-brooklyn-ny/', '/hvac-installation/', '/hvac-long-island-ny/',
+      '/', '/about-us/', '/boiler-repair/', '/contact/', '/hvac-bronx-ny/', '/hvac-brooklyn-ny/', '/hvac-installation/', '/hvac-long-island-ny/',
       '/hvac-maintenance/', '/hvac-manhattan-ny/', '/hvac-queens-ny/', '/hvac-repair/', '/hvac-staten-island-ny/',
       '/hvac-westchester-ny/', '/projects/', '/service-areas/',
     ]);

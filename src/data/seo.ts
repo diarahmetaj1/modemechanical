@@ -60,6 +60,13 @@ export const seo: Record<string, PageSeo> = {
     ogImage: '/images/og/contact.jpg',
     ogImageAlt: 'Mitsubishi Electric heat pump outdoor unit mounted above a backyard garden',
   },
+  boiler: {
+    title: 'Boiler Repair in Brooklyn & New York City | Mode Mechanical',
+    description: '24/7 boiler repair in Brooklyn and NYC: no heat, banging pipes, leaks, steam and hot-water boilers. Written price before work starts. Call (914) 223-3301.',
+    h1: 'Boiler Repair in Brooklyn and New York City',
+    ogImage: '/images/og/repair.jpg',
+    ogImageAlt: 'Two Daikin outdoor units with service gauges connected during a repair',
+  },
   privacy: {
     title: 'Privacy Policy | Mode Mechanical HVAC, Brooklyn, New York',
     description: 'How Mode Mechanical collects, uses and protects the details you send through our contact form, phone and email, what analytics we use, and the choices you have.',

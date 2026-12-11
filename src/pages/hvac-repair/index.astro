@@ -8,14 +8,22 @@ import repairPhoto from '../../assets/projects/project-06.jpg';
 import { seo } from '../../data/seo';
 import { serviceSchema } from '../../data/schema';
 import { repairFeatures, repairProblems } from '../../data/features';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FaqAccordion from '../../components/islands/FaqAccordion';
+import { repairSteps } from '../../data/process';
+import { repairFaq } from '../../data/faq';
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 // Which side of the system a symptom usually belongs to (drives the color dot).
 const kind = (t: string): 'cool' | 'warm' | 'both' =>
   /air conditioning|refrigerant|frozen|condensate/i.test(t) ? 'cool' : /heating system/i.test(t) ? 'warm' : 'both';
 const kindLabel = { cool: 'Cooling', warm: 'Heating', both: 'Cooling and heating' } as const;
 const service = serviceSchema({ name: 'AC and Heating Repair', description: seo.repair.description, path: '/hvac-repair/' });
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: repairFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
-<ServiceLayout seo={seo.repair} crumb="HVAC Repair" path="/hvac-repair/" lede="Pick what’s happening below — we’ll tell you what usually causes it, and fix most problems on the first visit." extraSchema={[service]}>
+<ServiceLayout seo={seo.repair} crumb="HVAC Repair" path="/hvac-repair/" lede="Pick what’s happening below — we’ll tell you what usually causes it, and fix most problems on the first visit." extraSchema={[service, faqSchema]}>
   <section>
     <SectionHeading title="Common HVAC Problems We Fix in Brooklyn" highlight="Problems">
       <p>When the AC quits in August or the furnace dies in January, you need someone today — not next week. Mode Mechanical provides 24/7 emergency AC repair and heating repair across Brooklyn, Queens, Manhattan and the Bronx, with licensed technicians, stocked parts and a written price before the work starts.</p>
@@ -36,11 +44,22 @@ const service = serviceSchema({ name: 'AC and Heating Repair', description: seo.
         </details>
       ))}
     </div>
+    <p class="finder__more">Boiler trouble, like banging pipes, cold radiators or a boiler that keeps shutting off? See <a href="/boiler-repair/">boiler repair</a>.</p>
   </section>
 
   <section>
     <h2>Why Brooklyn Calls Mode Mechanical for HVAC Repair</h2>
     <FeatureGrid items={repairFeatures} cols={2} />
+  </section>
+
+  <section>
+    <h2>Our HVAC Repair Process</h2>
+    <ProcessSteps steps={repairSteps} />
+  </section>
+
+  <section>
+    <h2>HVAC Repair Questions</h2>
+    <FaqAccordion client:visible items={repairFaq} />
   </section>
 
   <figure class="repair-photo">
@@ -60,6 +79,8 @@ const service = serviceSchema({ name: 'AC and Heating Repair', description: seo.
 </script>
 <style>
   .finder__intro { margin-top: 8px; }
+  .finder__more { margin-top: 20px; }
+  .finder__more a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .finder { border-top: 2px solid var(--ink); margin-top: 8px; }
   .finder__item { border-bottom: 1px solid var(--line); transition: background-color .3s ease; scroll-margin-top: 120px; }
   .finder__item[open] { background: var(--paper); border-radius: var(--radius-md); border-bottom-color: transparent; }

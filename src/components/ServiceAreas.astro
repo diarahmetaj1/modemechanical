@@ -1,6 +1,6 @@
 ---
-// Service areas as a large typographic list: each area with some of the neighborhoods served,
-// linking to its landing page.
+// Service areas as a large typographic list: each main area with a one-line summary of the buildings
+// we work on there, linking to its landing page. Neighborhoods are deliberately not listed.
 import Icon from './Icon.astro';
 import { business } from '../data/site';
 import { areas, areaHref } from '../data/areas';
@@ -10,7 +10,7 @@ import { areas, areaHref } from '../data/areas';
     <div class="areas__head">
       <h2 data-reveal="fade-up">HVAC Service Areas Across New York City</h2>
       <div data-reveal="fade-up" style="--reveal-delay:.1s">
-        <p>Mode Mechanical is based in Brooklyn and provides heating and air conditioning service across New York City — Brooklyn, Queens, the Bronx, Manhattan and Staten Island — as well as Long Island, Westchester County and nearby New Jersey.</p>
+        <p>Mode Mechanical is based in Brooklyn and provides heating and air conditioning service across New York City — Brooklyn, Queens, the Bronx, Manhattan and Staten Island — as well as Long Island and Westchester County.</p>
         <p>Not sure if you’re in range? Call <a href={business.phoneHref}><strong>{business.phoneDisplay}</strong></a> and we’ll tell you straight away.</p>
       </div>
     </div>
@@ -19,7 +19,7 @@ import { areas, areaHref } from '../data/areas';
         <li data-reveal="fade-up" style={`--reveal-delay:${i * 0.06}s`}>
           <a class:list={['area', { 'area--home': a.home }]} href={areaHref(a)}>
             <span class="area__name">{a.name}</span>
-            <span class="area__note">{a.neighborhoods.slice(0, 5).join(', ')} and more</span>
+            <span class="area__note">{a.summary}</span>
             {a.home ? <span class="area__tag"><Icon name="pin" size={15} /> Home base</span> : <span class="area__go" aria-hidden="true"><Icon name="arrow" size={20} /></span>}
           </a>
         </li>

@@ -27,11 +27,7 @@ const faqSchema = {
     <SectionHeading pill={area.home ? 'Our home base' : 'Service area'} title={`Your Local HVAC Contractor ${area.inName}`}>
       {area.intro.map((p) => <p>{p}</p>)}
     </SectionHeading>
-    <h3 class="hoods__title">Neighborhoods we serve {area.inName}</h3>
-    <ul class="hoods" data-reveal="fade-up">
-      {area.neighborhoods.map((n) => <li><Icon name="pin" size={14} /> {n}</li>)}
-    </ul>
-    <p class="hoods__note">Don’t see yours? Call <a href={business.phoneHref}>{business.phoneDisplay}</a> and we’ll tell you straight away.</p>
+    <p class="hoods__note">Not sure we cover your street? Call <a href={business.phoneHref}>{business.phoneDisplay}</a> and we’ll tell you straight away.</p>
   </section>
 
   <section>
@@ -73,9 +69,6 @@ const faqSchema = {
   </section>
 </ServiceLayout>
 <style>
-  .hoods__title { font-size: 1.1rem; margin-top: 8px; }
-  .hoods { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .hoods li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--ice); color: var(--cool-deep); font-weight: 600; font-size: .92rem; }
   .hoods__note { font-size: .95rem; }
   .hoods__note a { color: var(--cool-deep); font-weight: 700; }
 

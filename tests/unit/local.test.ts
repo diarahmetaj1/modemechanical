@@ -45,7 +45,7 @@ describe('answers from the site', () => {
   it('knows the service area down to the neighborhood', () => {
     expect(ask('Do you serve Astoria?').text).toContain('Astoria. It’s part of our Queens service area');
     expect(ask('do you come to long island city').text).toContain('part of our Queens');
-    expect(ask('Which parts of Queens do you cover?').text).toMatch(/Yes, we serve Queens, including Astoria/);
+    expect(ask('Which parts of Queens do you cover?').text).toMatch(/Yes, we serve Queens\./);
     expect(ask('Do you work in Yonkers').text).toContain('Westchester County');
     expect(ask('do you come to Albany').text).toMatch(/couldn’t find that place/);
   });

@@ -13,6 +13,10 @@ export interface Area {
   description: string;
   h1: string;
   lede: string;
+  /** One line shown under the area name in the service-area lists. */
+  summary: string;
+  /** Places inside this area that the question assistant recognises ("Do you serve Astoria?").
+   *  Not shown on the site, which names only the main areas. */
   neighborhoods: string[];
   intro: string[];
   buildings: AreaBuilding[];
@@ -30,6 +34,7 @@ export const areas: Area[] = [
     description: 'Brooklyn HVAC contractor for AC repair, heating, ductless mini-splits and heat pumps in brownstones, co-ops, condos and storefronts. Call (914) 223-3301.',
     h1: 'HVAC Installation and Repair in Brooklyn, NY',
     lede: 'Our home base. Heating and cooling for brownstones, co-ops, new condos and storefronts across the borough.',
+    summary: 'Brownstones, co-ops, condos and storefronts',
     neighborhoods: ['Park Slope', 'Bed-Stuy', 'Williamsburg', 'Greenpoint', 'Fort Greene', 'Clinton Hill', 'Crown Heights', 'Prospect Heights', 'Bushwick', 'Bay Ridge', 'Sunset Park', 'Flatbush'],
     intro: [
       'Mode Mechanical is based in Brooklyn, and most of our work happens here — from a single ductless unit in a top-floor walk-up to rooftop condensers for a mixed-use building.',
@@ -51,19 +56,20 @@ export const areas: Area[] = [
     name: 'Queens',
     inName: 'in Queens',
     title: 'Queens HVAC Repair & Installation, NY | Mode Mechanical',
-    description: 'AC repair, furnace and boiler service, central air and ductless installation in Queens, from Astoria to Bayside. Licensed HVAC team. Call (914) 223-3301.',
+    description: 'AC repair, furnace and boiler service, central air and ductless installation for houses and apartments in Queens, NY. Licensed HVAC team. Call (914) 223-3301.',
     h1: 'Heating and Air Conditioning Service in Queens, NY',
     lede: 'Central air, furnaces, boilers and ductless systems for houses, two-family homes and apartment buildings across Queens.',
+    summary: 'Houses, two-family homes and high-rises',
     neighborhoods: ['Astoria', 'Long Island City', 'Sunnyside', 'Woodside', 'Jackson Heights', 'Forest Hills', 'Rego Park', 'Flushing', 'Bayside', 'Ridgewood', 'Jamaica', 'Kew Gardens'],
     intro: [
-      'Queens has more single- and two-family houses than any other borough, which means more furnaces, central air systems and attic or basement ductwork — alongside the high-rises of Long Island City and the apartment buildings of Jackson Heights and Rego Park.',
+      'Queens has more single- and two-family houses than any other borough, which means more furnaces, central air systems and attic or basement ductwork — alongside the borough’s high-rises and large apartment buildings.',
       'Whether you need a repair on a 20-year-old furnace or are weighing a full replacement, we start by checking the whole system — equipment, ductwork and controls — so you only pay for what actually fixes the problem.',
     ],
     buildings: [
-      { title: 'Detached and semi-detached houses', text: 'Forced-air furnaces with central air are typical in Bayside, Forest Hills and Flushing. We repair, tune up and replace both, and size new equipment to the house rather than the old unit.' },
+      { title: 'Detached and semi-detached houses', text: 'Forced-air furnaces with central air are typical in Queens houses. We repair, tune up and replace both, and size new equipment to the house rather than the old unit.' },
       { title: 'Two-family homes', text: 'Separate systems or zoning let each unit control its own temperature and pay its own bills. Ductless systems are a clean option where ducts can’t be added.' },
-      { title: 'Boiler-heated homes', text: 'Many Astoria, Sunnyside and Ridgewood homes heat with hot-water or steam boilers. We service them and add ductless cooling without disturbing the radiators.' },
-      { title: 'High-rise apartments and condos', text: 'Long Island City buildings often use fan coils, PTACs or VRF. We work within building rules on access and scheduling.' },
+      { title: 'Boiler-heated homes', text: 'Many older Queens homes heat with hot-water or steam boilers. We service them and add ductless cooling without disturbing the radiators.' },
+      { title: 'High-rise apartments and condos', text: 'Newer high-rise buildings often use fan coils, PTACs or VRF. We work within building rules on access and scheduling.' },
     ],
     faq: [
       { q: 'Should I replace my furnace and air conditioner at the same time?', a: 'If both are near the end of their life, replacing them together usually costs less overall and gives you a matched, more efficient system. If one is newer, it can often stay. We’ll show you the condition of each before you decide.' },
@@ -78,6 +84,7 @@ export const areas: Area[] = [
     description: 'HVAC repair and installation for Manhattan apartments, condos, offices and retail: PTAC, ductless, VRF and split systems. 24/7 service. Call (914) 223-3301.',
     h1: 'HVAC Repair and Installation in Manhattan',
     lede: 'Apartments, condos, offices and retail spaces — planned around building rules, access and working hours.',
+    summary: 'Apartments, condos, offices and retail',
     neighborhoods: ['Lower Manhattan', 'Tribeca', 'SoHo', 'Greenwich Village', 'Chelsea', 'Midtown', 'Murray Hill', 'Upper East Side', 'Upper West Side', 'Harlem', 'Washington Heights', 'Inwood'],
     intro: [
       'Manhattan HVAC work is as much about logistics as equipment. Most buildings have rules on working hours, elevator use and where outdoor units can go, so every job starts with a plan that fits the building.',
@@ -99,17 +106,18 @@ export const areas: Area[] = [
     name: 'The Bronx',
     inName: 'in the Bronx',
     title: 'Bronx HVAC Repair & Installation, NY | Mode Mechanical',
-    description: 'Boiler, heating and AC service in the Bronx for homes and multi-family buildings, from Riverdale to Pelham Bay. 24/7 emergencies. Call (914) 223-3301.',
+    description: 'Boiler, heating and AC repair in the Bronx, NY for houses and multi-family buildings, with 24/7 emergency service when the heat goes out. Call (914) 223-3301.',
     h1: 'Heating and AC Service in the Bronx, NY',
     lede: 'Boilers, heating and cooling for houses, multi-family buildings and apartments across the Bronx.',
+    summary: 'Houses and multi-family buildings',
     neighborhoods: ['Riverdale', 'Kingsbridge', 'Fordham', 'Belmont', 'Morris Park', 'Pelham Bay', 'Throgs Neck', 'City Island', 'Parkchester', 'Mott Haven', 'Wakefield', 'Co-op City'],
     intro: [
-      'From the detached homes of Riverdale and Throgs Neck to the walk-ups and larger apartment buildings of the South and Central Bronx, heating is the most urgent call we get here — especially once heat season starts.',
+      'From detached houses to walk-ups and large apartment buildings, heating is the most urgent call we get here — especially once heat season starts.',
       'We repair and maintain boilers and heating systems, and install cooling that works with the building you have, whether that’s central air in a house or ductless units in an apartment.',
     ],
     buildings: [
       { title: 'Multi-family buildings', text: 'Central boilers and steam systems serve most apartment buildings. Regular maintenance keeps them reliable through the October–May heat season.' },
-      { title: 'Detached and semi-detached houses', text: 'Riverdale, Throgs Neck and Pelham Bay homes often have furnaces and central air. We repair, tune up and replace both.' },
+      { title: 'Detached and semi-detached houses', text: 'Bronx houses often have a furnace with central air. We repair, tune up and replace both.' },
       { title: 'Apartments', text: 'Ductless mini-splits give efficient cooling and supplemental heat without relying on window units.' },
       { title: 'Small businesses', text: 'Split systems and rooftop units for storefronts, offices and community spaces.' },
     ],
@@ -123,9 +131,10 @@ export const areas: Area[] = [
     name: 'Staten Island',
     inName: 'on Staten Island',
     title: 'Staten Island HVAC Repair & Installation | Mode Mechanical',
-    description: 'Central AC, furnace, boiler and heat pump repair and installation for Staten Island homes on the North Shore, Mid-Island and South Shore. Call (914) 223-3301.',
+    description: 'Central AC, furnace, boiler and heat pump repair and installation for houses and townhouses across Staten Island, NY. Licensed HVAC team. Call (914) 223-3301.',
     h1: 'HVAC Installation and Repair on Staten Island',
-    lede: 'Central air, furnaces, boilers and heat pumps for houses across the North Shore, Mid-Island and South Shore.',
+    lede: 'Central air, furnaces, boilers and heat pumps for houses and townhouses across Staten Island.',
+    summary: 'Houses, townhouses and additions',
     neighborhoods: ['St. George', 'Stapleton', 'Port Richmond', 'West Brighton', 'Todt Hill', 'New Dorp', 'Great Kills', 'Eltingville', 'Annadale', 'Tottenville', 'Bulls Head', 'Grasmere'],
     intro: [
       'Staten Island is mostly houses — detached, semi-detached and townhouse — which makes central air, forced-air furnaces and gas boilers the systems we work on most here.',
@@ -150,6 +159,7 @@ export const areas: Area[] = [
     description: 'AC, heating and heat pump installation and repair for Long Island homes, including oil-to-heat-pump upgrades. Call (914) 223-3301 to check service in your town.',
     h1: 'Heating and Air Conditioning on Long Island',
     lede: 'Central air, furnaces, boilers and heat pumps for Long Island homes. Call to confirm we cover your town.',
+    summary: 'Colonials, capes and oil-to-heat-pump upgrades',
     neighborhoods: ['Garden City', 'Hempstead', 'Valley Stream', 'Great Neck', 'Manhasset', 'Long Beach', 'Rockville Centre', 'Mineola', 'Hicksville', 'Levittown', 'Massapequa', 'Freeport'],
     intro: [
       'Long Island homes are larger, often with attic ductwork, central air and an oil or gas furnace or boiler. Many homeowners are now looking at heat pumps to cut heating costs and move off oil.',
@@ -171,9 +181,10 @@ export const areas: Area[] = [
     name: 'Westchester County',
     inName: 'in Westchester County',
     title: 'Westchester HVAC Repair & Installation | Mode Mechanical',
-    description: 'Heating, AC and ductless mini-split installation and repair in Westchester County: Yonkers, New Rochelle, White Plains and nearby. Call (914) 223-3301.',
+    description: 'Heating, AC and ductless mini-split installation and repair for older and newer homes across Westchester County, NY. Licensed HVAC team. Call (914) 223-3301.',
     h1: 'HVAC Installation and Repair in Westchester County',
-    lede: 'Heating and cooling for older homes and newer houses from Yonkers to White Plains. Call to confirm we cover your town.',
+    lede: 'Heating and cooling for older homes and newer houses across Westchester County. Call to confirm we cover your town.',
+    summary: 'Older homes, larger houses and renovations',
     neighborhoods: ['Yonkers', 'Mount Vernon', 'New Rochelle', 'Pelham', 'Larchmont', 'Mamaroneck', 'Scarsdale', 'White Plains', 'Eastchester', 'Bronxville', 'Hastings-on-Hudson', 'Tarrytown'],
     intro: [
       'Many Westchester homes are older Tudors, colonials and Victorians heated by boilers and radiators, with no ductwork for air conditioning. Newer and renovated houses often have central air and zoned systems.',

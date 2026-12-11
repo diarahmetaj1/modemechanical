@@ -28,8 +28,8 @@ describe('knowledge pack (what the assistant can ground answers in)', () => {
     ['How long does an installation take?', 'one to two days'],
     ['Do you handle permits?', 'pull the required permits'],
     ['Why is my AC not cooling?', 'Low refrigerant, a dirty condenser coil'],
-    ['Do you serve Astoria?', 'Astoria'],
-    ['Do you serve Yonkers?', 'Yonkers'],
+    ['Do you serve Staten Island?', 'Staten Island'],
+    ['Do you serve Westchester?', 'Westchester County'],
     ['How much does a new system cost?', 'written estimate'],
   ])('%s', (_, passage) => {
     expect(all).toContain(passage);

@@ -232,7 +232,7 @@ export function reply(query: string, ctx: LocalContext, index: ReturnType<typeof
   if (place) {
     const whole = place.place === place.area.name || place.area.name.includes(place.place);
     const text = whole
-      ? `Yes, we serve ${place.area.name}, including ${place.area.neighborhoods.slice(0, 6).join(', ')} and more.`
+      ? `Yes, we serve ${place.area.name}.`
       : `Yes, we serve ${place.place}. It’s part of our ${place.area.name} service area.`;
     return { text: `${text} See [HVAC in ${place.area.name}](${place.area.url}).`, options: [REQUEST_OPTION] };
   }

@@ -1,0 +1,95 @@
+---
+// Ductless mini-split repair (all of New York City, Manhattan first: "mini split repair manhattan"
+// is the site's top search in Search Console). Same structure and design as the boiler repair page.
+// Keep every claim true: no prices, response times or guarantees beyond what the business confirmed.
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FaqAccordion from '../../components/islands/FaqAccordion';
+import { seo } from '../../data/seo';
+import { serviceSchema } from '../../data/schema';
+import { miniSplitFeatures, miniSplitProblems } from '../../data/features';
+import { miniSplitFaq } from '../../data/faq';
+import { miniSplitSteps } from '../../data/process';
+import { business } from '../../data/site';
+import { areas, areaHref } from '../../data/areas';
+const page = seo.miniSplit;
+const path = '/mini-split-repair/';
+const service = serviceSchema({ name: 'Ductless Mini-Split Repair', description: page.description, path });
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: miniSplitFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+// Manhattan and Brooklyn first, then the other areas.
+const order = ['manhattan', 'brooklyn'];
+const listed = [...areas].sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
+---
+<ServiceLayout seo={page} crumb="Mini-Split Repair" path={path} showAreas={false} extraSchema={[service, faqSchema]}
+  lede="Blinking error code, water dripping from the indoor unit, or no cooling or heat? 24/7 service and a written price before any work starts."
+  ctaTitle="Need Mini-Split Repair? We’re Available 24/7">
+  <section class="mlinks">
+    <p class="lead">Ductless mini-splits are everywhere in New York City: in brownstones that never had ductwork, pre-war apartments, condos and offices. When one stops cooling or heating, leaks or flashes an error code, Mode Mechanical provides mini-split repair across Manhattan, Brooklyn and the rest of NYC, 24/7 at <a href={business.phoneHref}>{business.phoneDisplay}</a>.</p>
+    <p>We install and service the brands most NYC mini-splits use, including Mitsubishi Electric, Daikin, Fujitsu and LG, so we know their error codes and the parts that usually fail.</p>
+    <p>A licensed technician finds the cause before replacing anything. You get a written price before any work starts, and in most cases we can be there the same day or the next day. Central air or a furnace instead? See <a href="/hvac-repair/">HVAC repair</a>.</p>
+  </section>
+
+  <section>
+    <h2>Common Mini-Split Problems We Fix</h2>
+    <ul class="mprob">
+      {miniSplitProblems.map((p) => (
+        <li data-reveal="fade-up">
+          <h3>{p.title}</h3>
+          <p><strong>Usual cause:</strong> {p.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="msafe"><strong>Burning smell or scorched wiring?</strong> Switch the system off at the breaker and call us before using it again.</p>
+  </section>
+
+  <section>
+    <h2>Why Choose Mode Mechanical for Mini-Split Repair in NYC</h2>
+    <FeatureGrid items={miniSplitFeatures} cols={2} />
+  </section>
+
+  <section>
+    <h2>Our Mini-Split Repair Process</h2>
+    <ProcessSteps steps={miniSplitSteps} />
+  </section>
+
+  <section class="mlinks">
+    <h2>Mini-Splits in New York City Buildings</h2>
+    <ul class="mnotes">
+      <li><strong>Rooftop and wall-mounted outdoor units.</strong> Many NYC condensers sit on roofs or on brackets high on a wall, so we plan roof and building access before the visit.</li>
+      <li><strong>Co-ops and condos.</strong> We coordinate access with the super or managing agent and work within the building’s rules on hours and elevators.</li>
+      <li><strong>Hidden drain lines and pumps.</strong> In apartments, condensate often runs through a wall or to a small pump. A slow drain or a failed pump is a common cause of water on the floor.</li>
+      <li><strong>Older systems and R-22.</strong> Units installed before about 2010 may use R-22, a refrigerant that is no longer produced. When a repair needs refrigerant, replacement often makes more sense.</li>
+      <li><strong>Heating in winter.</strong> Mini-split heat pumps pause to defrost in cold weather, and the outdoor unit may steam for a few minutes. Keep snow clear around it so it can breathe.</li>
+    </ul>
+    <p>A yearly <a href="/hvac-maintenance/">maintenance visit</a> keeps drains clear and coils clean, which prevents most leaks and smells. When repair no longer makes sense, we also <a href="/hvac-installation/">install new ductless systems and heat pumps</a>.</p>
+  </section>
+
+  <section class="mlinks">
+    <h2>Mini-Split Repair Across New York City</h2>
+    <p>We repair ductless mini-splits {listed.map((a, i) => <>{i > 0 && (i === listed.length - 1 ? ' and ' : ', ')}<a href={areaHref(a)}>{a.inName}</a></>)}. See all <a href="/service-areas/">service areas</a>, or call <a href={business.phoneHref}>{business.phoneDisplay}</a> to check your address.</p>
+  </section>
+
+  <section>
+    <h2>Mini-Split Repair Questions</h2>
+    <FaqAccordion client:visible items={miniSplitFaq} />
+  </section>
+
+  <Fragment slot="cta">
+    <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a> any time, day or night, for mini-split repair in Manhattan, Brooklyn and across New York City. You’ll get a written price before any work starts. Not urgent? Book a repair or a yearly cleaning online.</p>
+  </Fragment>
+</ServiceLayout>
+<style>
+  .mprob { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .mprob li { max-width: none; padding: 20px 22px; border-radius: var(--radius-md); background: var(--paper); box-shadow: inset 3px 0 0 var(--cool); }
+  .mprob h3 { font-size: 1.1rem; margin: 0 0 6px; }
+  .mprob p { margin: 0; font-size: .97rem; }
+  .msafe { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius-md); background: var(--ice); color: var(--ink); }
+  .mnotes { display: grid; gap: 12px; }
+  .mnotes strong { color: var(--ink); }
+  .mlinks a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) { .mprob { grid-template-columns: 1fr; } }
+</style>

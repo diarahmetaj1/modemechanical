@@ -14,12 +14,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 // Most general pages first, so shared blocks are kept on the page where they belong.
 const PAGES = [
-  '/', '/hvac-repair/', '/boiler-repair/', '/hvac-installation/', '/hvac-maintenance/', '/about-us/', '/projects/', '/contact/',
+  '/', '/hvac-repair/', '/boiler-repair/', '/mini-split-repair/', '/radiator-problems/', '/hvac-installation/', '/hvac-maintenance/', '/about-us/', '/projects/', '/contact/',
   '/service-areas/', '/hvac-brooklyn-ny/', '/hvac-queens-ny/', '/hvac-manhattan-ny/', '/hvac-bronx-ny/',
   '/hvac-staten-island-ny/', '/hvac-long-island-ny/', '/hvac-westchester-ny/',
 ];
 /** Upper bound for the whole pack. Past this, switch the assistant to retrieving sections per question. */
-const MAX_CHARS = 60_000;
+const MAX_CHARS = 100_000; // about 25,000 tokens: still fits every request comfortably
 
 const dist = new URL('../dist/', import.meta.url);
 const outFile = new URL('../src/server/assistant/knowledge.generated.ts', import.meta.url);
@@ -206,7 +206,11 @@ ${facts}
 
 ## Services
 
-${group(['/hvac-repair/', '/boiler-repair/', '/hvac-installation/', '/hvac-maintenance/'])}
+${group(['/hvac-repair/', '/boiler-repair/', '/mini-split-repair/', '/hvac-installation/', '/hvac-maintenance/'])}
+
+## Guides
+
+${group(['/radiator-problems/'])}
 
 ## Service areas
 

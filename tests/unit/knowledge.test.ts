@@ -10,7 +10,7 @@ describe('knowledge pack (what the assistant can ground answers in)', () => {
     expect(knownPages.map((p) => p.url).sort()).toEqual([
       '/', '/about-us/', '/boiler-repair/', '/contact/', '/hvac-bronx-ny/', '/hvac-brooklyn-ny/', '/hvac-installation/', '/hvac-long-island-ny/',
       '/hvac-maintenance/', '/hvac-manhattan-ny/', '/hvac-queens-ny/', '/hvac-repair/', '/hvac-staten-island-ny/',
-      '/hvac-westchester-ny/', '/projects/', '/service-areas/',
+      '/hvac-westchester-ny/', '/mini-split-repair/', '/projects/', '/radiator-problems/', '/service-areas/',
     ]);
   });
 
@@ -46,7 +46,7 @@ describe('knowledge pack (what the assistant can ground answers in)', () => {
   });
 
   it('stays small enough to send whole on every request', () => {
-    expect(all.length).toBeLessThan(60_000);
+    expect(all.length).toBeLessThan(100_000);
   });
 });
 

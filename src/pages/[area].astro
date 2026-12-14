@@ -46,6 +46,20 @@ const faqSchema = {
     </ul>
   </section>
 
+  <section>
+    <h2>HVAC Services {area.inName}</h2>
+    <ul class="svcs">
+      {services.map((s, i) => (
+        <li data-reveal="fade-up" style={`--reveal-delay:${(i % 3) * 0.1}s`}>
+          <a href={s.href}>
+            <span class="svcs__name">{s.label} <Icon name="arrow" size={18} /></span>
+            <span class="svcs__text">{s.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   {localProjects.length > 0 && (
     <section>
       <h2>HVAC Projects {area.inName}</h2>
@@ -63,20 +77,6 @@ const faqSchema = {
       <p class="work__more"><a href="/projects/">See all our projects</a></p>
     </section>
   )}
-
-  <section>
-    <h2>HVAC Services {area.inName}</h2>
-    <ul class="svcs">
-      {services.map((s, i) => (
-        <li data-reveal="fade-up" style={`--reveal-delay:${(i % 3) * 0.1}s`}>
-          <a href={s.href}>
-            <span class="svcs__name">{s.label} <Icon name="arrow" size={18} /></span>
-            <span class="svcs__text">{s.text}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
 
   <section>
     <h2>Questions from {area.name} Customers</h2>

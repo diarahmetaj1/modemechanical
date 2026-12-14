@@ -8,7 +8,7 @@ any mistake.
 
 | Item | Status | Where / how it's enforced |
 | --- | --- | --- |
-| sitemap.xml | `/sitemap.xml` lists the 17 indexable pages at their canonical URLs; the 404 page is left out. Old addresses (`/sitemap_index.xml`, `/sitemap-index.xml`, `/sitemap-0.xml`) redirect to it. | `src/pages/sitemap.xml.ts`; verify fails if a page is missing or extra |
+| sitemap.xml | `/sitemap.xml` lists the 19 indexable pages at their canonical URLs; the 404 page is left out. Old addresses (`/sitemap_index.xml`, `/sitemap-index.xml`, `/sitemap-0.xml`) redirect to it. | `src/pages/sitemap.xml.ts`; verify fails if a page is missing or extra |
 | robots.txt | Every crawler allowed, AI search crawlers named, `/api/` kept out, sitemap line. | `public/robots.txt`; verified |
 | noindex | Only the 404 page is `noindex`; every other page is `index, follow`. | `BaseLayout` `noindex` prop; verified both ways |
 | Meta titles | Unique, 50–60 characters (counted as shown, so `&` is one), keyword + location + brand. | `src/data/seo.ts`, `src/data/areas.ts`; verified |
@@ -22,7 +22,7 @@ any mistake.
 | URL slugs | Short, keyword-based, lowercase, hyphenated, trailing slash: `/hvac-repair/`, `/hvac-queens-ny/`. Old WordPress URLs redirect with 301s. | `vercel.json`, `public/_redirects` |
 | Broken links | Every internal link, image, `srcset` file and `#anchor` resolves. | verified on every build |
 | HTTPS | All URLs `https://`; no mixed content; HSTS header (2 years); Vercel redirects `http://` to `https://` automatically. Also nosniff, referrer-policy, frame and permissions headers. | `vercel.json`, `public/_headers`; verified (no `http://` URLs) |
-| Core Web Vitals | Lighthouse (lab, simulated mid-range phone on slow 4G) on all 15 pages: desktop performance 100; mobile 97–98. Largest Contentful Paint under 2.5 s (Google's "good") on 13 of 15 pages; Home and Projects at 2.56 s, since their sharper photos share bandwidth with the heading font in this slow-4G test. Layout shift 0.018 or less. Accessibility, Best Practices and SEO 100 on every page. | heading font cut to the characters the site uses (−29%, pixel-identical), sections far below the screen skip rendering until near, hero animation deferred, images sized and lazy-loaded |
+| Core Web Vitals | Lighthouse (lab, simulated mid-range phone on slow 4G), December 2026, all 19 pages: desktop performance 100; mobile 96–98, Projects 92 (a photo gallery). Accessibility, Best Practices and SEO 100 on every page. Largest Contentful Paint 2.25–2.7 s on mobile (Projects 3.3 s), layout shift 0.03 or less. | heading font cut to the characters the site uses, sections far below the screen skip rendering until near, hero animation deferred, images sized and lazy-loaded; the Projects carousel only loads photos one step before they appear, and thumbnails have 200/300 px files; area-page project photos sit below the services list so they don't load with the top of the page |
 | Mobile | Every page at 320, 360, 375, 390, 414, 768 and 1024 px wide: no sideways scrolling, no text under 12 px, every section appears when scrolled to, no script errors; jump links land on target. Every tap target is at least 44×44 px on phones and tablets (Apple's and WCAG's enhanced size), apart from links inside sentences; desktop layout is unchanged. | tested in Chromium with Playwright |
 | Accessibility | 0 axe-core violations (WCAG 2.2 AA) on every page; screen-reader structure checked. | see `ACCESSIBILITY.md`, including the 10-minute VoiceOver test to do on a phone |
 | Privacy policy | `/privacy-policy/`, linked from the footer and the contact form. Sections on Google Analytics and the assistant appear only when those are switched on. | `src/pages/privacy-policy/index.astro` |
@@ -100,6 +100,12 @@ Keyword map (one main target per page, so pages don't compete):
 - Each area page: its own borough or county (Brooklyn, Queens, Manhattan, ...).
 - `/boiler-repair/`: "boiler repair Brooklyn" and NYC (emergency, steam, "boiler not working", boiler service).
   Repair links to it, and it links back to Repair, Maintenance, Installation and the area pages.
+- `/mini-split-repair/`: "mini split repair" for New York City, Manhattan first (the site's top search
+  in Search Console: "mini split repair manhattan"), plus blinking codes, leaks, not cooling.
+- `/radiator-problems/` (guide): "radiators banging", "radiator cold", "steam radiator hissing",
+  "bleed a radiator", heat rules for NYC apartments. Informational searches in heating season; it
+  links to boiler repair and is linked from it and from the footer. Article + FAQPage schema, with a
+  visible "last updated" date: update the date whenever the guide changes.
 
 Service pages follow one structure (from the service-page brief): opening → common problems with
 causes → why choose us → process (diagnosis first, written price, clean work) → building-specific

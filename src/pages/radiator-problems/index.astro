@@ -1,0 +1,118 @@
+---
+// Guide: why steam and hot-water radiators bang, hiss or stay cold (NYC). Informational page that
+// answers the questions people search in heating season and leads to boiler repair.
+// General technical guidance only; the only company claims are the contact details and 24/7 calls.
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import FaqAccordion from '../../components/islands/FaqAccordion';
+import { seo } from '../../data/seo';
+import { BUSINESS_ID } from '../../data/schema';
+import { radiatorFaq } from '../../data/faq';
+import { business } from '../../data/site';
+const page = seo.radiatorGuide;
+const path = '/radiator-problems/';
+const UPDATED = { iso: '2026-12-14', text: 'December 14, 2026' };
+const url = new URL(path, business.url).href;
+const article = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: page.h1, description: page.description, url, mainEntityOfPage: url,
+  image: new URL(page.ogImage, business.url).href,
+  datePublished: UPDATED.iso, dateModified: UPDATED.iso, inLanguage: 'en-US',
+  author: { '@type': 'Organization', '@id': BUSINESS_ID, name: business.name, url: `${business.url}/` },
+  publisher: { '@type': 'Organization', '@id': BUSINESS_ID, name: business.name },
+};
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: radiatorFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<ServiceLayout seo={page} crumb="Radiator Guide" path={path} showAreas={false} extraSchema={[article, faqSchema]}
+  lede="A plain guide to steam and hot-water radiators in New York City homes and apartments: what the banging means, what you can check, and when to call."
+  ctaTitle="Still Banging or Cold? Call Us 24/7">
+  <section class="glinks">
+    <p class="gmeta">Last updated <time datetime={UPDATED.iso}>{UPDATED.text}</time> · By {business.name}, licensed HVAC contractor in Brooklyn</p>
+    <p class="lead">Most older buildings in New York City heat with steam or hot water, delivered through cast-iron radiators. Both systems work well for decades, but each has its own quirks. Here is how to tell which one you have, what usually goes wrong, and what you can safely check before calling a technician.</p>
+  </section>
+
+  <section>
+    <h2>Steam or Hot Water? How to Tell</h2>
+    <ul class="glist">
+      <li><strong>One-pipe steam:</strong> one pipe into the radiator and a small air vent on the side that hisses when the heat comes on. Very common in brownstones and pre-war buildings.</li>
+      <li><strong>Two-pipe steam:</strong> two pipes, no air vent on the radiator, and a steam trap on the outlet side. Common in larger apartment buildings.</li>
+      <li><strong>Hot water:</strong> two pipes and a small bleed valve near the top of the radiator, or baseboard instead of radiators. The boiler has a pressure and temperature gauge instead of a sight glass.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why Radiators Bang</h2>
+    <p>Banging, called water hammer, happens in steam systems when steam rushes into water trapped where it shouldn’t be. The usual causes:</p>
+    <ul class="glist">
+      <li><strong>A valve left partly open.</strong> One-pipe steam valves must be fully open or fully closed. Half-open, they trap water in the radiator.</li>
+      <li><strong>A radiator that has lost its pitch.</strong> One-pipe radiators should tilt slightly toward the valve so water drains back. A thin shim under the feet at the far end often fixes it.</li>
+      <li><strong>Sagging pipes.</strong> Pipes in the cellar or walls that have sagged hold water in the low spots.</li>
+      <li><strong>Too much water in the boiler.</strong> An overfilled boiler sends water up with the steam. The level should sit at the normal water line on the boiler’s sight glass.</li>
+    </ul>
+    <p>Hot-water systems rarely bang. Ticking or creaking as pipes heat and cool is usually normal expansion; loud knocking can mean air in the pipes or a pump problem.</p>
+  </section>
+
+  <section>
+    <h2>Why a Radiator Stays Cold</h2>
+    <ul class="glist">
+      <li><strong>Steam: a stuck air vent.</strong> Steam can only enter as fast as air leaves. If the vent doesn’t hiss when the heat starts and the radiator stays cold, the vent is probably clogged and needs replacing.</li>
+      <li><strong>Steam: a closed valve or an unbalanced system.</strong> Radiators far from the boiler heat last. The right vents and a correctly set boiler even this out.</li>
+      <li><strong>Hot water: air in the radiator.</strong> The top is cold while the bottom is warm. Bleeding the radiator, below, usually fixes it.</li>
+      <li><strong>Hot water: low pressure or a pump problem.</strong> If several radiators are cold, look at the boiler gauge. Low pressure or a failed circulator pump needs a technician.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why Radiators Hiss or Spit Water</h2>
+    <p>A steam vent that hisses while the radiator heats up is normal: that is air leaving, and the vent should close quietly once steam reaches it. A vent that keeps hissing steam, spits water or whistles is failing, or the radiator is holding water because of its pitch or valve. Replacing a vent is a quick job.</p>
+  </section>
+
+  <section>
+    <h2>How to Bleed a Hot-Water Radiator</h2>
+    <ol class="gsteps">
+      <li>Turn the heat down and let the radiators cool for a while.</li>
+      <li>Hold a cloth under the bleed valve and open it a quarter turn with a radiator key or a flat screwdriver.</li>
+      <li>Air will hiss out. Close the valve as soon as water starts to drip.</li>
+      <li>Check the boiler pressure gauge. If it has dropped below its normal range, call us rather than adding water yourself.</li>
+    </ol>
+    <p class="gnote"><strong>Steam radiators have no bleed valve.</strong> Never open or remove a steam vent while the heat is on: steam causes serious burns.</p>
+  </section>
+
+  <section>
+    <h2>Who Is Responsible for Heat in an NYC Apartment?</h2>
+    <p>In rental buildings, the owner is. From October 1 to May 31, the indoor temperature must be at least 68°F between 6 AM and 10 PM when it is below 55°F outside, and at least 62°F overnight; hot water must be at least 120°F all year. If your apartment isn’t heated, tell the landlord or super, and if that doesn’t work, call 311.</p>
+    <p>Too hot instead? Overheated apartments are common in steam buildings. With the building’s permission, a thermostatic vent fitted to a one-pipe radiator lets you control that radiator.</p>
+  </section>
+
+  <section class="glinks">
+    <h2>When to Call a Professional</h2>
+    <ul class="glist">
+      <li>Banging continues after you have checked the valves and the pitch.</li>
+      <li>The sight glass on a steam boiler is empty, or the boiler keeps shutting off.</li>
+      <li>Water leaks from a radiator, a valve or the boiler.</li>
+      <li>Several radiators, or the whole building, stay cold.</li>
+    </ul>
+    <p class="gnote"><strong>Smell gas or hear a carbon monoxide alarm?</strong> Leave the building now and call 911 or your gas utility from outside.</p>
+    <p>For homes and buildings in Brooklyn and across New York City, see <a href="/boiler-repair/">boiler repair</a> or call <a href={business.phoneHref}>{business.phoneDisplay}</a>, 24/7.</p>
+  </section>
+
+  <section>
+    <h2>Radiator Questions</h2>
+    <FaqAccordion client:visible items={radiatorFaq} />
+  </section>
+
+  <Fragment slot="cta">
+    <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a> any time, day or night. A licensed technician will find the cause and give you a written price before any work starts. Not urgent? Book a visit or a yearly boiler service online.</p>
+  </Fragment>
+</ServiceLayout>
+<style>
+  .gmeta { font-size: .9rem; margin-bottom: 18px; }
+  .glist { display: grid; gap: 12px; }
+  .glist strong { color: var(--ink); }
+  .gsteps { display: grid; gap: 10px; padding-left: 1.4em; }
+  .gsteps li { max-width: 72ch; }
+  .gnote { margin-top: 18px; padding: 16px 20px; border-radius: var(--radius-md); background: var(--blush); color: var(--ink); }
+  .glinks a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

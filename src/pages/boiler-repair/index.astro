@@ -43,6 +43,7 @@ const others = areas.filter((a) => !a.home);
       ))}
     </ul>
     <p class="bsafe"><strong>Smell gas or hear a carbon monoxide alarm?</strong> Leave the building now and call 911 or your gas utility from outside. Call us once everyone is safe.</p>
+    <p class="bmore">More about banging, hissing and cold radiators, and what you can check yourself: see our <a href="/radiator-problems/">radiator guide</a>.</p>
   </section>
 
   <section>
@@ -89,7 +90,8 @@ const others = areas.filter((a) => !a.home);
   .bprob p { margin: 0; font-size: .97rem; }
   .bsafe { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius-md); background: var(--blush); color: var(--ink); }
   .bnotes { display: grid; gap: 12px; }
-  .blinks a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .bmore { margin-top: 16px; }
+  .bmore a, .blinks a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .bnotes strong { color: var(--ink); }
   @media (max-width: 700px) { .bprob { grid-template-columns: 1fr; } }
 </style>

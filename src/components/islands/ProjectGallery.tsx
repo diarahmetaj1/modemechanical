@@ -165,7 +165,9 @@ export default function ProjectGallery({ projects }: { projects: GalleryProject[
                       onClick={(e) => { e.preventDefault(); open(i, e.currentTarget); }}
                       onPointerMove={onTilt} onPointerLeave={resetTilt}
                       aria-label={`View ${photoCount(p.photos.length)}: ${p.title}`}>
-                      <Pic img={cover} sizes={SLIDE_SIZES} lazy={false} />
+                      {/* Lazy too: on phones the carousel starts below the screen, so the page's top loads first;
+                          on desktop it is on screen and loads at once either way. */}
+                      <Pic img={cover} sizes={SLIDE_SIZES} />
                       <span className="cf__tag">
                         <span className="cf__pin" aria-hidden="true" /><span className="cf__tag-text">{p.title}</span>
                         {p.photos.length > 1 && <span className="cf__badge">{p.photos.length}</span>}
@@ -176,8 +178,10 @@ export default function ProjectGallery({ projects }: { projects: GalleryProject[
                     </a>
                   ) : (
                     <button type="button" className="cf__card" tabIndex={-1} onClick={() => go(i)}>
-                      {/* The slide is aria-hidden, so the alt text helps search engines without repeating for screen readers. */}
-                      <Pic img={cover} sizes={SLIDE_SIZES} />
+                      {/* Slides hidden behind the visible ones (opacity 0) get their photo one step before they
+                          appear, so it is loaded by the time it shows, without all 20 photos downloading on page
+                          load. Every photo, with its alt text, is also in the project grid below. */}
+                      {abs <= VISIBLE + 1 && <Pic img={cover} sizes={SLIDE_SIZES} />}
                     </button>
                   )}
                 </div>

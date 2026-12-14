@@ -67,6 +67,20 @@ export const seo: Record<string, PageSeo> = {
     ogImage: '/images/og/repair.jpg',
     ogImageAlt: 'Two Daikin outdoor units with service gauges connected during a repair',
   },
+  miniSplit: {
+    title: 'Mini-Split Repair in New York City | Mode Mechanical',
+    description: '24/7 ductless mini-split repair across NYC: blinking codes, leaks, no cooling or heat. Mitsubishi, Daikin, Fujitsu, LG. Written price first. (914) 223-3301.',
+    h1: 'Ductless Mini-Split Repair in New York City',
+    ogImage: '/images/og/about.jpg',
+    ogImageAlt: 'Mini-split outdoor units installed beside a Manhattan rooftop bulkhead',
+  },
+  radiatorGuide: {
+    title: 'Why Are My Radiators Banging or Cold? | Mode Mechanical',
+    description: 'Why steam and hot-water radiators bang, hiss or stay cold, what you can safely check yourself, how to bleed a radiator, and when to call a pro. For NYC homes.',
+    h1: 'Why Are My Radiators Banging or Cold?',
+    ogImage: '/images/og/maintenance.jpg',
+    ogImageAlt: 'Refrigerant gauges connected to rooftop HVAC units during a service call',
+  },
   privacy: {
     title: 'Privacy Policy | Mode Mechanical HVAC, Brooklyn, New York',
     description: 'How Mode Mechanical collects, uses and protects the details you send through our contact form, phone and email, what analytics we use, and the choices you have.',

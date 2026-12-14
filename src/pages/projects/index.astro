@@ -9,8 +9,9 @@ import { projects } from '../../data/projects';
 import type { GalleryProject } from '../../components/islands/ProjectGallery';
 
 // Each photo is turned into AVIF and WebP at several widths, plus a JPEG fallback, at build time.
-// In-between sizes let high-density phones pick a file close to what the slot needs.
-const WIDTHS = [400, 480, 600, 720, 800, 1200, 1600];
+// In-between sizes let high-density phones pick a file close to what the slot needs; 200 and 300 serve
+// the 96px thumbnails (up to 3x screens) without downloading a 400px photo for each.
+const WIDTHS = [200, 300, 400, 480, 600, 720, 800, 1200, 1600];
 const prepared: GalleryProject[] = await Promise.all(projects.map(async (p) => ({
   slug: p.slug, title: p.title, location: p.location, description: p.description,
   photos: await Promise.all(p.photos.map(async ({ src, alt, position }) => {

@@ -101,14 +101,14 @@ mount.tsx → AssistantPanel  (lazy chunk)      api/assistant.ts
 Markdown.tsx (safe subset, link allowlist)
 ```
 
-**Knowledge, not a vector database.** The whole site is about 32,000 characters (roughly 8,000
+**Knowledge, not a vector database.** The whole site is about 61,000 characters (roughly 15,000
 tokens). That fits in every request, so the assistant always sees all of it: no retrieval step that
 could miss the right passage, no embeddings, no extra service. `scripts/build-knowledge.mjs` reads
 the built pages in `dist/` (exactly what visitors see), keeps the text inside `<main>`, drops repeated
 blocks, and writes `src/server/assistant/knowledge.generated.ts`. Business facts (phone, hours,
 areas) come from the page's structured data. Because the system prompt is identical on every
 request, the provider caches it, so repeat questions pay about a tenth of the input price. If the
-site grows past 60,000 characters the build stops and says so; that is the point to switch to
+site grows past 100,000 characters the build stops and says so; that is the point to switch to
 retrieving sections per question.
 
 **Updating what it knows:** edit the page copy as usual, run `npm run build` (it regenerates the
@@ -121,9 +121,9 @@ token). The rest of the code doesn't know which provider it talks to: `provider-
 only file that does. Switching providers means writing one file with the same `stream()` interface.
 
 **Costs** (Haiku 5.5: $0.10 per million input tokens, $0.50 per million output tokens; check
-current pricing). A typical answer with the cached knowledge is about $0.0005; the worst case (cache
-cold, long conversation) is about $0.002. The default daily cap of 2,000 replies bounds the spend at
-roughly $1–4 per day. Each reply is logged with its token counts and estimated cost (see Monitoring).
+current pricing). A typical answer with the cached knowledge is about $0.0005–0.001; the worst case (cache
+cold, long conversation) is about $0.003. The default daily cap of 2,000 replies bounds the spend at
+roughly $1–6 per day. Each reply is logged with its token counts and estimated cost (see Monitoring).
 
 ### Security and privacy
 

@@ -96,3 +96,24 @@ export const boilerFeatures: Feature[] = [
   { title: 'Same-day or next-day service', text: 'In most cases we can be there the same day or the next day, and no-heat emergencies come first.', icon: 'calendarClock' },
   { title: 'Based in Brooklyn', text: 'Tight cellars, old piping, co-op boards and NYC heat-season rules are part of everyday work for us.', icon: 'pin' },
 ];
+
+// Mini-split repair page: common problems (title + usual cause) and reasons to choose us.
+export const miniSplitProblems: Feature[] = [
+  { title: 'Not cooling or not heating', text: 'dirty filters or a dirty coil, low refrigerant from a leak, a failed outdoor fan or capacitor, or simply the wrong mode or set point on the remote.' },
+  { title: 'Blinking light or error code', text: 'the unit’s self-diagnosis: often a sensor fault, a communication error between the indoor and outdoor units, or a drain or refrigerant problem. Each brand uses its own codes.' },
+  { title: 'Water dripping from the indoor unit', text: 'a clogged condensate drain line, a failed condensate pump, an indoor unit that isn’t level, or a dirty coil that freezes and then drips.' },
+  { title: 'Frost on the coil or copper lines', text: 'restricted air through dirty filters or a dirty blower wheel, or low refrigerant. Switch the unit off and let it thaw before it damages the compressor.' },
+  { title: 'Outdoor unit not running', text: 'a tripped breaker or disconnect, a failed capacitor or control board, or a fault in the wiring between the indoor and outdoor units.' },
+  { title: 'Musty or sour smell', text: 'mold and bacteria building up on the coil, blower wheel and drain pan. A deep cleaning removes it; rinsing the filters alone won’t.' },
+  { title: 'Rattling, buzzing or gurgling', text: 'loose panels, debris in the outdoor fan or a failing fan motor. Gurgling is often normal refrigerant flow, but can also mean a blocked drain.' },
+  { title: 'Unit not responding to the remote', text: 'dead remote batteries, a failed receiver or control board, or a power problem at the breaker or disconnect.' },
+];
+
+export const miniSplitFeatures: Feature[] = [
+  { title: '24/7 emergency service', text: 'No cooling in a heatwave or no heat in January can’t wait. We answer emergency calls day and night.', icon: 'siren' },
+  { title: 'The brands NYC uses', text: 'We install and service Mitsubishi Electric, Daikin, Fujitsu and LG ductless systems.', icon: 'award' },
+  { title: 'Diagnosis first', text: 'We read the error code and test the drain, refrigerant and electrical parts before replacing anything.', icon: 'hardHat' },
+  { title: 'Written price before any work', text: 'You see the diagnosis and the cost in writing and decide before we start. No surprise invoice.', icon: 'priceBadge' },
+  { title: 'Same-day or next-day service', text: 'In most cases we can be there the same day or the next day, and emergencies come first.', icon: 'calendarClock' },
+  { title: 'Leaks found, not just topped up', text: 'Low refrigerant always means a leak. We find and repair it instead of just adding refrigerant.', icon: 'wrench' },
+];

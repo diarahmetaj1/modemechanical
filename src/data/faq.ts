@@ -53,3 +53,23 @@ export const boilerFaq: Faq[] = [
   { q: 'Do you repair both steam and hot-water boilers?', a: 'Yes: one-pipe and two-pipe steam systems with cast-iron radiators, and hot-water systems with radiators or baseboard heat.' },
 ];
 
+// Mini-split repair page (New York City).
+export const miniSplitFaq: Faq[] = [
+  { q: 'Why is my mini-split blinking?', a: 'A blinking light is the unit’s error code. It points to the part of the system with a fault, from a sensor to the drain or the refrigerant. Note the code and the brand, switch the unit off and call us; resetting it again and again doesn’t fix the cause.' },
+  { q: 'Why is water dripping from my mini-split?', a: 'Usually the condensate has nowhere to go: the drain line is clogged, the small condensate pump has failed, or the indoor unit has tilted. A dirty coil that freezes and thaws can drip too. Switch the unit off to protect the wall and floor, and call us.' },
+  { q: 'Why is my mini-split running but not cooling?', a: 'First check that it is in cool mode (not fan or dry) and that the filters are clean. If the air still isn’t cold, the usual causes are low refrigerant from a leak, a dirty coil or an outdoor unit that isn’t running. Those need a technician.' },
+  { q: 'Is it normal for my mini-split to stop heating in winter?', a: 'Yes, for a few minutes at a time. In cold weather the outdoor unit defrosts itself, so heating pauses and the outdoor unit may give off steam. If heating doesn’t come back within about 15 minutes, or the outdoor unit is frozen solid, call us.' },
+  { q: 'How much does mini-split repair cost?', a: 'It depends on the fault: clearing a drain costs far less than replacing a control board, a fan motor or a compressor. We diagnose first and give you a written price before any work starts.' },
+  { q: 'Is it worth repairing an old mini-split?', a: 'Usually, if the unit is in good condition and the fault is a part like a sensor, board, fan motor or pump. Replacement is worth considering when the compressor fails on an older unit, leaks keep coming back, or the system uses R-22, an older refrigerant that is no longer produced. We give you both options in writing.' },
+  { q: 'Which mini-split brands do you repair?', a: 'We install and service Mitsubishi Electric, Daikin, Fujitsu and LG ductless systems, as well as Trane, Carrier and York equipment. For another brand, call us and we’ll tell you whether we can help.' },
+  { q: 'How often should a mini-split be serviced?', a: 'Rinse the washable filters every few weeks when the system is in heavy use, and have it professionally cleaned and checked at least once a year. Systems that heat and cool all year benefit from a check before each season.' },
+];
+
+// Radiator guide (steam and hot-water heat). General guidance only: no company claims beyond contact details.
+export const radiatorFaq: Faq[] = [
+  { q: 'Is it normal for steam radiators to hiss?', a: 'Yes, while they heat up: that is air leaving through the vent. Steam hissing out constantly, spitting water or a loud whistle means the vent is failing or water is trapped in the radiator.' },
+  { q: 'Should a steam radiator valve be partly open?', a: 'No. On one-pipe steam, the valve must be fully open or fully closed. A partly open valve traps water and causes banging. To turn one radiator down, fit a thermostatic vent instead.' },
+  { q: 'Can I bleed a steam radiator?', a: 'No. Only hot-water radiators have bleed valves. Steam radiators let air out through their vent automatically; if the vent is stuck, it needs replacing.' },
+  { q: 'Why is the top of my radiator cold?', a: 'On a hot-water radiator, that is trapped air, and bleeding the radiator lets it out. On a steam radiator, a cold radiator usually means a clogged air vent or a closed valve.' },
+  { q: 'How can I prevent radiator problems?', a: 'Have the boiler serviced once a year before heating season, keep one-pipe steam valves fully open or fully closed, and replace any vent that hisses steam or spits water.' },
+];

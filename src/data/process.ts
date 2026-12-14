@@ -33,3 +33,11 @@ export const boilerSteps: Step[] = [
   { title: 'Clean, careful repair', text: 'We protect the area around the boiler, make the repair and clean up when we’re done.' },
   { title: 'Test and walkthrough', text: 'We run the boiler through a full heating cycle, check the radiators and explain what we fixed and what to watch for.' },
 ];
+
+export const miniSplitSteps: Step[] = [
+  { title: 'Tell us the brand and the code', text: 'Call or book online. The brand, the model and any blinking code help us bring the right parts. Emergencies are answered 24/7.' },
+  { title: 'Diagnosis on site', text: 'A licensed technician checks the filters, coil, drain, refrigerant pressures and electrical parts to find the actual cause.' },
+  { title: 'Written price', text: 'You get the cost in writing and decide before any work starts.' },
+  { title: 'The repair', text: 'We stock common parts, so many repairs are finished on the first visit. If a part has to be ordered, we tell you when it will arrive.' },
+  { title: 'Test and clean up', text: 'We run the system, check the air temperature and the drain, clean up and explain what we fixed.' },
+];

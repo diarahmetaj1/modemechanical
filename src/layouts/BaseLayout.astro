@@ -76,6 +76,7 @@ const businessSchema = {
       itemOffered: { '@type': 'Service', name: sv.name, description: sv.text, url: new URL(sv.href, site).href },
     })),
   },
+  ...(business.googleMaps ? { hasMap: business.googleMaps } : {}),
   sameAs: [business.facebook, business.instagram, ...profiles.map((p) => p.href)],
 };
 

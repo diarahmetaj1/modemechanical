@@ -46,7 +46,38 @@ once Google has enough visits; lab scores above are the best predictor until the
 4. **Bing Webmaster Tools:** import the site from Search Console (one click) and submit the same
    sitemap. Bing also feeds ChatGPT search and Copilot.
 5. **Google Business Profile:** website link `https://modemechanical.com/`, hours 08:00–20:00,
-   service areas, and the address hidden (service-area business).
+   service areas, and the address hidden (service-area business). Full checklist below.
+
+## Google Business Profile checklist (map results)
+
+The map results ("hvac near me", "boiler repair brooklyn") come from the Google Business Profile,
+not from the website. In order of impact:
+
+1. **Categories:** primary "HVAC contractor"; secondary only what you really do, for example
+   "Air conditioning contractor", "Air conditioning repair service", "Heating contractor",
+   "Furnace repair service".
+2. **Services:** add each service the site has a page for (AC and heating repair, boiler repair,
+   HVAC installation, maintenance, ductless mini-splits, heat pumps), with one or two lines each.
+3. **Service areas:** Brooklyn, Queens, Manhattan, the Bronx, Staten Island, Long Island,
+   Westchester County, matching the website.
+4. **Website link with tracking:**
+   `https://modemechanical.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
+   Contact-form emails then show "source: utm_source=google, …", so you can see which leads came
+   from the profile.
+5. **Hours** exactly as on the site (Mon–Sun 08:00–20:00); same name and phone everywhere.
+6. **Photos:** new photos of real jobs every week (equipment, finished installs, the team).
+7. **Posts:** one short post a week (a finished job, a seasonal tip, "boiler service before winter").
+8. **Reviews:** ask every happy customer, using the profile's "Ask for reviews" link; reply to every
+   review. Reviews that name the service and borough help most.
+
+## Only the owner can provide (each one adds trust for Google and customers)
+
+- Whether the technicians are **insured** (the site says only "licensed" until confirmed).
+- **License numbers**, **year founded**, the **owner's name and photo**, any **manufacturer
+  certifications** that are real (they belong on the About page and in the schema).
+- **Real customer reviews** (with permission) for the testimonials section, which stays hidden until then.
+- **Where the other projects were** (11 of 20 have no location). Area pages show real local jobs
+  ("HVAC Projects in Brooklyn/Manhattan"), so a Queens or Bronx job would give those pages the same proof.
 
 ## Search Console notes (December 2026, last 28 days)
 

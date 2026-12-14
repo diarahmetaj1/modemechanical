@@ -6,6 +6,8 @@ import Icon from '../components/Icon.astro';
 import FaqAccordion from '../components/islands/FaqAccordion';
 import { areas, areaHref, type Area } from '../data/areas';
 import { business, services } from '../data/site';
+import Photo from '../components/Photo.astro';
+import { projects } from '../data/projects';
 
 export function getStaticPaths() {
   return areas.map((area) => ({ params: { area: areaHref(area).slice(1, -1) }, props: { area } }));
@@ -15,8 +17,10 @@ const { area } = Astro.props;
 const path = areaHref(area);
 const seo = { title: area.title, description: area.description, h1: area.h1, ogImage: '/images/og/areas.jpg', ogImageAlt: 'New HVAC condensers on a flat Brooklyn rooftop with the skyline behind' };
 const others = areas.filter((a) => a.slug !== area.slug);
+// Real jobs in this area (projects with a matching location), as first-hand local proof.
+const localProjects = projects.filter((p) => p.location === area.name).slice(0, 3);
 
-const service = serviceSchema({ name: `HVAC installation, repair and maintenance ${area.inName}`, description: area.description, path, area: `${area.name}, New York` });
+const service = serviceSchema({ name: `HVAC installation, repair and maintenance ${area.inName}`, description: area.description, path, area: area.name });
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: area.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -41,6 +45,24 @@ const faqSchema = {
       ))}
     </ul>
   </section>
+
+  {localProjects.length > 0 && (
+    <section>
+      <h2>HVAC Projects {area.inName}</h2>
+      <ul class="work">
+        {localProjects.map((p) => (
+          <li data-reveal="fade-up">
+            <a class="work__link" href={`/projects/#${p.slug}`}>
+              <Photo src={p.photos[0].src} alt={p.photos[0].alt} widths={[400, 640]} sizes="(max-width: 700px) calc(100vw - 36px), 270px" />
+              <h3 class="work__title">{p.title}</h3>
+            </a>
+            <p>{p.description}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="work__more"><a href="/projects/">See all our projects</a></p>
+    </section>
+  )}
 
   <section>
     <h2>HVAC Services {area.inName}</h2>
@@ -69,6 +91,14 @@ const faqSchema = {
   </section>
 </ServiceLayout>
 <style>
+  .work { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .work li { max-width: none; }
+  .work__link { display: block; color: var(--ink); }
+  .work__link :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); }
+  .work__title { font-size: 1.05rem; margin: 12px 0 6px; }
+  .work__link:hover .work__title { color: var(--cool-deep); text-decoration: underline; }
+  .work p { margin: 0; font-size: .95rem; }
+  .work__more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .hoods__note { font-size: .95rem; }
   .hoods__note a { color: var(--cool-deep); font-weight: 700; }
 

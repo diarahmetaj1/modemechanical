@@ -28,6 +28,7 @@ export const services = [
   { label: 'Installation', name: 'HVAC Installation', href: '/hvac-installation/', text: 'Central air, furnaces, boilers and heat pumps, sized to the building and installed to code.' },
   { label: 'Maintenance', name: 'HVAC Maintenance', href: '/hvac-maintenance/', text: 'Annual tune-ups that keep systems efficient and catch problems before they become breakdowns.' },
   { label: 'Repair', name: 'HVAC Repair', href: '/hvac-repair/', text: 'AC and heating repair with a written price before any work starts, and 24/7 emergency service.' },
+  { label: 'AC Repair', name: 'Air Conditioning Repair', href: '/ac-repair/', text: 'No cooling, leaks, frozen coils and short cycling: central air, mini-splits and rooftop units, 24/7.' },
   { label: 'Boiler Repair', name: 'Boiler Repair', href: '/boiler-repair/', text: 'Steam and hot-water boilers: no heat, banging pipes, leaks and low-water shutdowns, 24/7.' },
   { label: 'Mini-Split Repair', name: 'Ductless Mini-Split Repair', href: '/mini-split-repair/', text: 'Ductless systems that won’t cool or heat, leak water or flash an error code, 24/7.' },
 ];
@@ -45,6 +46,7 @@ export const nav: NavItem[] = [
   { label: 'About Us', href: '/about-us/' },
   { label: 'Services', href: '/hvac-installation/', children: services },
   { label: 'Projects', href: '/projects/' },
+  { label: 'Articles', href: '/articles/' },
   { label: 'Contact', href: '/contact/' },
 ];
 

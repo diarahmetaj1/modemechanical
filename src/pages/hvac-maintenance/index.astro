@@ -32,6 +32,7 @@ const faqSchema = {
   <section>
     <h2>What Happens at a Maintenance Visit</h2>
     <ProcessSteps steps={maintenanceSteps} />
+    <p class="mtip">Between visits, a few simple habits save energy too: read <a href="/articles/lower-ac-heating-bill-nyc/">how to lower your AC and heating bill</a>.</p>
   </section>
 
   <section>
@@ -39,3 +40,7 @@ const faqSchema = {
     <FaqAccordion client:visible items={maintenanceFaq} />
   </section>
 </ServiceLayout>
+<style>
+  .mtip { margin-top: 24px; }
+  .mtip a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

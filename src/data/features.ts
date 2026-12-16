@@ -117,3 +117,24 @@ export const miniSplitFeatures: Feature[] = [
   { title: 'Same-day or next-day service', text: 'In most cases we can be there the same day or the next day, and emergencies come first.', icon: 'calendarClock' },
   { title: 'Leaks found, not just topped up', text: 'Low refrigerant always means a leak. We find and repair it instead of just adding refrigerant.', icon: 'wrench' },
 ];
+
+// AC repair page: common problems (title + usual cause) and reasons to choose us.
+export const acProblems: Feature[] = [
+  { title: 'Running but not cooling', text: 'a clogged filter or dirty coil, low refrigerant from a leak, a failed capacitor, or an outdoor unit that has stopped running.' },
+  { title: 'Outdoor unit not running', text: 'a tripped breaker or outdoor disconnect, a failed capacitor or contactor, or a wiring fault between the indoor and outdoor units.' },
+  { title: 'Ice on the copper lines or coil', text: 'restricted airflow from a dirty filter or blower, or low refrigerant. Switch the cooling off and let it thaw before it damages the compressor.' },
+  { title: 'Water leaking indoors', text: 'a clogged condensate drain, a cracked drain pan or a failed condensate pump. In apartments the water often ends up in the ceiling below.' },
+  { title: 'Short cycling', text: 'the system switching on and off every few minutes: a thermostat fault or poor location, an oversized system, or a refrigerant or electrical problem.' },
+  { title: 'Breaker keeps tripping', text: 'a failing compressor or fan motor, a shorted wire or a failing capacitor. Stop resetting it and call us; repeated resets can damage the system.' },
+  { title: 'Loud buzzing, grinding or rattling', text: 'worn fan motor bearings, a failing contactor, loose panels or debris in the outdoor fan.' },
+  { title: 'High bills and uneven cooling', text: 'dirty coils, low refrigerant, leaky ductwork or a system that no longer suits the space.' },
+];
+
+export const acFeatures: Feature[] = [
+  { title: '24/7 emergency AC repair', text: 'No cooling in a heatwave can’t wait. We answer emergency calls day and night across NYC.', icon: 'siren' },
+  { title: 'Central air, ductless and rooftop units', text: 'Split systems, ductless mini-splits and commercial rooftop units, from Trane, Carrier and York to Daikin, Mitsubishi Electric, Fujitsu and LG.', icon: 'snowflake' },
+  { title: 'Diagnosis first', text: 'A licensed technician tests the system and finds the actual fault before replacing anything.', icon: 'hardHat' },
+  { title: 'Written price before any work', text: 'You see the diagnosis and the cost in writing and decide before we start. No surprise invoice.', icon: 'priceBadge' },
+  { title: 'Same-day or next-day service', text: 'In most cases we can be there the same day or the next day, and emergencies come first.', icon: 'calendarClock' },
+  { title: 'Leaks found, not just topped up', text: 'Low refrigerant always means a leak. We find and repair it instead of just adding refrigerant.', icon: 'wrench' },
+];

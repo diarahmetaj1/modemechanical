@@ -50,3 +50,31 @@ export const websiteSchema = {
   inLanguage: 'en-US',
   publisher: provider,
 };
+
+/** An article or guide, written and published by the business. */
+export function articleSchema({ headline, description, path, image, published, updated }: { headline: string; description: string; path: string; image: string; published: string; updated: string }) {
+  const url = new URL(path, business.url).href;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    url,
+    mainEntityOfPage: url,
+    image: new URL(image, business.url).href,
+    datePublished: published,
+    dateModified: updated,
+    inLanguage: 'en-US',
+    author: { '@type': 'Organization', '@id': BUSINESS_ID, name: business.name, url: `${business.url}/` },
+    publisher: { '@type': 'Organization', '@id': BUSINESS_ID, name: business.name },
+  };
+}
+
+/** Questions and answers shown on a page, as FAQPage data. */
+export function faqSchema(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}

@@ -1,0 +1,104 @@
+---
+// Article: why an air conditioner runs but doesn't cool. Answers what people search when their AC
+// stops cooling, and leads to the AC repair page. General technical guidance only; the only company
+// claims are the contact details and 24/7 calls.
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import FaqAccordion from '../../../components/islands/FaqAccordion';
+import RelatedArticles from '../../../components/RelatedArticles.astro';
+import { seo } from '../../../data/seo';
+import { articleSchema, faqSchema } from '../../../data/schema';
+import { acNotCoolingFaq } from '../../../data/faq';
+import { articleByPath, formatDate } from '../../../data/articles';
+import { business } from '../../../data/site';
+const page = seo.acNotCooling;
+const path = '/articles/why-is-my-ac-not-cooling/';
+const art = articleByPath(path);
+const schema = articleSchema({ headline: page.h1, description: page.description, path, image: page.ogImage, published: art.published, updated: art.updated });
+---
+<ServiceLayout seo={page} crumb="AC Not Cooling" path={path} parent={{ name: 'Articles', path: '/articles/' }} showAreas={false} extraSchema={[schema, faqSchema(acNotCoolingFaq)]}
+  lede="Your air conditioner is running, but the house isn’t getting cooler. Here’s what usually causes it, what you can safely check yourself, and when to call."
+  ctaTitle="AC Still Not Cooling? Call Us 24/7">
+  <section class="glinks">
+    <p class="gmeta">Updated <time datetime={art.updated}>{formatDate(art.updated)}</time> · By {business.name}, licensed HVAC contractor in Brooklyn</p>
+    <p class="lead">An air conditioner doesn’t make cold air. It moves heat from inside your home to the outside, using refrigerant, two coils and a couple of fans. When any part of that chain is blocked or fails, the system keeps running but the air from the vents stops feeling cold. Most causes fall into a few groups, and some take five minutes to check.</p>
+  </section>
+
+  <section>
+    <h2>Check These First (5 Minutes)</h2>
+    <ol class="gsteps">
+      <li><strong>Thermostat or remote:</strong> set to <em>Cool</em> (not Fan or Dry) and a few degrees below the room temperature. Replace weak thermostat or remote batteries.</li>
+      <li><strong>Power:</strong> check the breaker for the AC, and the outdoor disconnect box next to the outdoor unit. A tripped breaker that trips again right away needs a technician.</li>
+      <li><strong>Filter:</strong> pull it out. If it’s gray and clogged, replace it (or rinse the washable filters on a mini-split).</li>
+      <li><strong>Vents and returns:</strong> make sure supply vents are open and nothing blocks the return grille.</li>
+      <li><strong>Outdoor unit:</strong> it should be running, with the fan spinning, when the AC is on. Clear leaves, bags or anything stacked against it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>8 Common Reasons an AC Runs but Doesn’t Cool</h2>
+    <ol class="glist gnum">
+      <li><strong>A clogged filter.</strong> The most common cause. Too little air crosses the indoor coil, cooling drops and the coil can freeze.</li>
+      <li><strong>Wrong thermostat setting or a failing thermostat.</strong> Fan set to On instead of Auto, the wrong mode, or a thermostat that has lost its calibration.</li>
+      <li><strong>The outdoor unit isn’t running.</strong> A tripped breaker, a failed capacitor or contactor, or a wiring fault. The indoor fan blows, but nothing removes the heat.</li>
+      <li><strong>A dirty outdoor coil.</strong> Dust, pollen and debris on the outdoor coil stop it from releasing heat, especially on rooftops.</li>
+      <li><strong>A frozen indoor coil.</strong> Ice on the copper lines or the coil, usually from poor airflow or low refrigerant. Airflow drops to a trickle.</li>
+      <li><strong>Low refrigerant from a leak.</strong> Refrigerant isn’t used up. If it’s low, there is a leak that needs to be found and repaired.</li>
+      <li><strong>A clogged condensate drain.</strong> Many systems have a safety switch that shuts cooling off when the drain backs up, to protect your ceiling.</li>
+      <li><strong>Leaky or blocked ductwork.</strong> In central air systems, cool air can escape into walls, ceilings or attics before it reaches the room.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>If the Coil or Lines Are Frozen</h2>
+    <ol class="gsteps">
+      <li>Switch the cooling off at the thermostat and leave the fan on, so the ice melts. This can take a few hours.</li>
+      <li>Put towels under the indoor unit or check the drain pan: melting ice makes a lot of water.</li>
+      <li>Replace or clean the filter.</li>
+      <li>Turn cooling back on. If ice forms again, the cause is likely low refrigerant or a blower problem, and it needs a technician.</li>
+    </ol>
+    <p class="gnote"><strong>Don’t chip at the ice</strong> and don’t keep running a frozen system: it can damage the compressor, the most expensive part of an air conditioner.</p>
+  </section>
+
+  <section>
+    <h2>Mini-Splits: A Few Extra Checks</h2>
+    <ul class="glist">
+      <li><strong>Mode:</strong> on the remote, make sure it shows the snowflake (Cool), not the droplet (Dry) or the fan.</li>
+      <li><strong>Blinking light:</strong> a blinking indicator is an error code. See <a href="/articles/mini-split-error-codes/">what mini-split error codes mean</a>.</li>
+      <li><strong>Filters:</strong> the washable filters behind the front panel clog quickly in heavy use. Rinse them, let them dry and put them back.</li>
+    </ul>
+  </section>
+
+  <section class="glinks">
+    <h2>When to Call a Professional</h2>
+    <ul class="glist">
+      <li>The air still isn’t cold after you’ve checked the settings, power and filter.</li>
+      <li>Ice keeps coming back, or you hear hissing near the lines (a possible refrigerant leak).</li>
+      <li>The outdoor unit hums but the fan doesn’t spin, or the breaker trips again.</li>
+      <li>Water is leaking from the indoor unit or a ceiling stain is spreading.</li>
+      <li>You smell burning or see scorched wiring. Switch the system off at the breaker.</li>
+    </ul>
+    <p>Refrigerant leaks, capacitors, motors and electrical parts need a licensed technician. For homes and businesses in Manhattan, Brooklyn and across New York City, see <a href="/ac-repair/">AC repair</a> or call <a href={business.phoneHref}>{business.phoneDisplay}</a>, 24/7.</p>
+  </section>
+
+  <section>
+    <h2>AC Cooling Questions</h2>
+    <FaqAccordion client:visible items={acNotCoolingFaq} />
+  </section>
+
+  <RelatedArticles current={path} />
+
+  <Fragment slot="cta">
+    <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a> any time, day or night. A licensed technician will find the cause and give you a written price before any work starts. Not urgent? Book a repair or a yearly AC tune-up online.</p>
+  </Fragment>
+</ServiceLayout>
+<style>
+  .gmeta { font-size: .9rem; margin-bottom: 18px; }
+  .glist { display: grid; gap: 12px; }
+  .glist strong { color: var(--ink); }
+  .gnum { padding-left: 1.4em; }
+  .gsteps { display: grid; gap: 10px; padding-left: 1.4em; }
+  .gsteps li { max-width: 72ch; }
+  .gsteps strong { color: var(--ink); }
+  .gnote { margin-top: 18px; padding: 16px 20px; border-radius: var(--radius-md); background: var(--blush); color: var(--ink); }
+  .glinks a, .glist a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

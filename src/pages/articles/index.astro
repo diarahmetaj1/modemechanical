@@ -1,0 +1,58 @@
+---
+// Articles: every tip and guide, newest first (src/data/articles.ts). Cards reuse the site's card look.
+// The first card's photo is the largest thing on screen on phones, so it loads eagerly and skips the
+// fade-in (an element at opacity 0 delays Largest Contentful Paint).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import CtaBox from '../../components/CtaBox.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import { seo } from '../../data/seo';
+import { articles, formatDate } from '../../data/articles';
+import { business } from '../../data/site';
+const page = seo.articles;
+const path = '/articles/';
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: page.h1,
+  itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(a.path, business.url).href, name: a.title })),
+};
+---
+<BaseLayout seo={page} breadcrumb={[{ name: 'Articles', path }]} extraSchema={[list]}>
+  <PageBanner h1={page.h1} crumb="Articles" lede="Plain-English answers to the heating and cooling questions New Yorkers ask us most, from licensed technicians in Brooklyn." />
+  <section class="section">
+    <div class="container">
+      <ul class="acards">
+        {articles.map((a, i) => (
+          <li class="acard" data-reveal={i === 0 ? undefined : 'fade-up'} style={`--reveal-delay:${(i % 3) * 0.1}s`}>
+            <div class="acard__img">
+              <Photo src={a.image} alt={a.imageAlt} widths={[400, 560, 720]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+            </div>
+            <div class="acard__body">
+              <p class="acard__date"><time datetime={a.updated}>{formatDate(a.updated)}</time></p>
+              <h2><a href={a.path}>{a.title}</a></h2>
+              <p>{a.excerpt}</p>
+              <a class="acard__more" href={a.path} aria-label={`Read the guide: ${a.title}`}>Read the guide <Icon name="arrow" size={16} /></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBox />
+</BaseLayout>
+<style>
+  .acards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .acard { background: #fff; border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-lift); }
+  .acard__img :global(img) { width: 100%; aspect-ratio: 10 / 7; object-fit: cover; display: block; }
+  .acard__body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .acard__date { font-size: .88rem; margin: 0; }
+  .acard h2 { font-size: 1.35rem; line-height: 1.2; margin: 0; }
+  .acard h2 a:hover { color: var(--blue-500); }
+  .acard__body > p:not(.acard__date) { margin: 0; }
+  .acard__more { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; color: var(--blue-800); font-weight: 600; min-height: 44px; }
+  .acard__more:hover { color: var(--blue-500); }
+  @media (max-width: 1100px) { .acards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .acards { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } }
+</style>

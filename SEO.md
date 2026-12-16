@@ -8,7 +8,7 @@ any mistake.
 
 | Item | Status | Where / how it's enforced |
 | --- | --- | --- |
-| sitemap.xml | `/sitemap.xml` lists the 19 indexable pages at their canonical URLs; the 404 page is left out. Old addresses (`/sitemap_index.xml`, `/sitemap-index.xml`, `/sitemap-0.xml`) redirect to it. | `src/pages/sitemap.xml.ts`; verify fails if a page is missing or extra |
+| sitemap.xml | `/sitemap.xml` lists the 24 indexable pages at their canonical URLs; the 404 page is left out. Old addresses (`/sitemap_index.xml`, `/sitemap-index.xml`, `/sitemap-0.xml`) redirect to it. | `src/pages/sitemap.xml.ts`; verify fails if a page is missing or extra |
 | robots.txt | Every crawler allowed, AI search crawlers named, `/api/` kept out, sitemap line. | `public/robots.txt`; verified |
 | noindex | Only the 404 page is `noindex`; every other page is `index, follow`. | `BaseLayout` `noindex` prop; verified both ways |
 | Meta titles | Unique, 50–60 characters (counted as shown, so `&` is one), keyword + location + brand. | `src/data/seo.ts`, `src/data/areas.ts`; verified |
@@ -106,6 +106,20 @@ Keyword map (one main target per page, so pages don't compete):
   "bleed a radiator", heat rules for NYC apartments. Informational searches in heating season; it
   links to boiler repair and is linked from it and from the footer. Article + FAQPage schema, with a
   visible "last updated" date: update the date whenever the guide changes.
+- `/ac-repair/`: "AC repair" for New York City, Manhattan and Brooklyn first (no cooling, leaks, frozen
+  coils, short cycling). `/hvac-repair/` stays the general AC and heating page and links to it.
+- `/articles/`: the tips and guides section (in the main menu and the footer), listing every article
+  from `src/data/articles.ts`. Each article targets a question people search and links to one service
+  page; articles end with "More HVAC Guides" so they link to each other:
+  - `/articles/why-is-my-ac-not-cooling/`: "AC not cooling", "AC running but not cooling" → AC repair.
+  - `/articles/mini-split-error-codes/`: "mini split error codes", "mini split blinking light" by brand
+    → mini-split repair (linked from it). Codes are examples, and the page says they vary by model.
+  - `/articles/lower-ac-heating-bill-nyc/`: "lower AC bill", "save energy" → maintenance (linked from it).
+    Figures are from the U.S. Department of Energy and say so.
+  The radiator guide keeps its URL and is listed as an article. Articles carry Article + FAQPage schema
+  and a breadcrumb Home / Articles / page. To add one: write the page under `src/pages/articles/`, add
+  it to `src/data/articles.ts`, `seo.ts`, the sitemap, `scripts/verify-build.mjs`,
+  `scripts/build-knowledge.mjs` and the page lists in the tests.
 
 Service pages follow one structure (from the service-page brief): opening → common problems with
 causes → why choose us → process (diagnosis first, written price, clean work) → building-specific

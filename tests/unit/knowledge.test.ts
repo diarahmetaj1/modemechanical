@@ -8,7 +8,7 @@ const page = (url: string) => knowledge.pages.find((p) => p.url === url)!.conten
 describe('knowledge pack (what the assistant can ground answers in)', () => {
   it('covers every public page', () => {
     expect(knownPages.map((p) => p.url).sort()).toEqual([
-      '/', '/about-us/', '/boiler-repair/', '/contact/', '/hvac-bronx-ny/', '/hvac-brooklyn-ny/', '/hvac-installation/', '/hvac-long-island-ny/',
+      '/', '/about-us/', '/ac-repair/', '/articles/', '/articles/lower-ac-heating-bill-nyc/', '/articles/mini-split-error-codes/', '/articles/why-is-my-ac-not-cooling/', '/boiler-repair/', '/contact/', '/hvac-bronx-ny/', '/hvac-brooklyn-ny/', '/hvac-installation/', '/hvac-long-island-ny/',
       '/hvac-maintenance/', '/hvac-manhattan-ny/', '/hvac-queens-ny/', '/hvac-repair/', '/hvac-staten-island-ny/',
       '/hvac-westchester-ny/', '/mini-split-repair/', '/projects/', '/radiator-problems/', '/service-areas/',
     ]);

@@ -1,0 +1,24 @@
+---
+// "More HVAC guides" at the end of an article: the other articles, newest first, as plain links.
+import { articles } from '../data/articles';
+interface Props { current: string; heading?: string }
+const { current, heading = 'More HVAC Guides' } = Astro.props;
+const others = articles.filter((a) => a.path !== current);
+---
+<section class="more">
+  <h2>{heading}</h2>
+  <ul>
+    {others.map((a) => (
+      <li><a href={a.path}>{a.title}</a><span>{a.excerpt}</span></li>
+    ))}
+  </ul>
+  <p><a href="/articles/">All HVAC tips and guides</a></p>
+</section>
+<style>
+  .more ul { list-style: none; padding: 0; display: grid; gap: 16px; }
+  .more li { display: grid; gap: 4px; padding: 18px 22px; border-radius: var(--radius-md); background: var(--paper); }
+  .more li a, .more p a { color: var(--cool-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  /* At least 44px tall to tap, even when a title fits on one line. */
+  .more li a, .more p a { display: inline-flex; align-items: center; min-height: 44px; }
+  .more li span { font-size: .97rem; }
+</style>

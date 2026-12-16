@@ -73,3 +73,37 @@ export const radiatorFaq: Faq[] = [
   { q: 'Why is the top of my radiator cold?', a: 'On a hot-water radiator, that is trapped air, and bleeding the radiator lets it out. On a steam radiator, a cold radiator usually means a clogged air vent or a closed valve.' },
   { q: 'How can I prevent radiator problems?', a: 'Have the boiler serviced once a year before heating season, keep one-pipe steam valves fully open or fully closed, and replace any vent that hisses steam or spits water.' },
 ];
+
+// AC repair page.
+export const acRepairFaq: Faq[] = [
+  { q: 'How fast can you come for AC repair?', a: 'In most cases the same day or the next day. Emergency calls are answered 24/7 at (914) 223-3301, and a home with no cooling during a heatwave comes first.' },
+  { q: 'How much does AC repair cost?', a: 'It depends on the fault: replacing a capacitor or clearing a drain costs far less than a compressor or a refrigerant leak repair. We diagnose first and give you a written price before any work starts.' },
+  { q: 'Should I repair or replace my air conditioner?', a: 'Repair usually makes sense when the system is in good condition and the fault is a part like a capacitor, motor or board. Replacement is worth considering when the compressor fails on an older system, leaks keep coming back, or it still uses R-22, a refrigerant that is no longer produced. We give you both options in writing.' },
+  { q: 'Do you repair central air and ductless systems?', a: 'Yes: central air split systems, ductless mini-splits and commercial rooftop units, including Trane, Carrier, York, Daikin, Mitsubishi Electric, Fujitsu and LG equipment.' },
+  { q: 'Is it normal for an AC to need refrigerant every year?', a: 'No. Refrigerant runs in a sealed loop and isn’t used up. If the system is low, there is a leak, and we find and repair it rather than just adding more.' },
+  { q: 'Do you work in apartments, co-ops and condos?', a: 'Yes. We coordinate access with the super or managing agent, plan roof access for rooftop condensers, and work within the building’s rules on hours and elevators.' },
+];
+
+// Article: why is my AC not cooling. General guidance only: no company claims beyond contact details.
+export const acNotCoolingFaq: Faq[] = [
+  { q: 'Can I add refrigerant to my AC myself?', a: 'No. Refrigerant has to be handled by an EPA-certified technician, and a system that is low on refrigerant has a leak. Adding more without fixing the leak only delays the next breakdown.' },
+  { q: 'Should I turn my AC off if the coil or lines are frozen?', a: 'Yes. Switch the cooling off and run only the fan so the ice melts, which can take a few hours. Check the filter, and if it freezes again after you restart it, call a technician.' },
+  { q: 'Why can’t my AC keep up on the hottest days?', a: 'On very hot, humid days a correctly sized system may run almost nonstop. If it never catches up, even in the evening, or the air from the vents never feels cold, have it checked for dirty coils or low refrigerant.' },
+  { q: 'How often should an air conditioner be serviced?', a: 'Once a year, ideally in spring before the first heatwave. A tune-up cleans the coils and drain, checks the refrigerant and electrical parts, and catches most problems before they stop the system.' },
+];
+
+// Article: mini-split error codes. General guidance only.
+export const miniSplitCodesFaq: Faq[] = [
+  { q: 'Can I reset a mini-split error code?', a: 'Switching the unit off at the breaker for a few minutes often clears the code. If the same code comes back, the fault is still there and resetting it again won’t fix it.' },
+  { q: 'What does a communication error mean on a mini-split?', a: 'The indoor and outdoor units can’t exchange signals. Common causes are a loose or damaged wire between them, a power problem at the outdoor unit or a failed control board.' },
+  { q: 'Why is my mini-split light on after cleaning?', a: 'Many mini-splits have a filter reminder light that comes on after a set number of hours. It doesn’t mean a fault; your manual shows how to reset it.' },
+  { q: 'Where do I find the codes for my model?', a: 'In the owner’s or installation manual, usually also on the manufacturer’s website under the model number printed on the side label of the indoor unit. Or call us with the brand and the code.' },
+];
+
+// Article: how to lower your AC and heating bill. Figures from the U.S. Department of Energy.
+export const lowerBillFaq: Faq[] = [
+  { q: 'What temperature should I set my AC to in summer?', a: 'The U.S. Department of Energy suggests 78°F when you are home and need cooling, and higher when you are away.' },
+  { q: 'What temperature should I set my heat to in winter?', a: 'The U.S. Department of Energy suggests 68°F while you are awake and at home, and lower while you are asleep or away.' },
+  { q: 'Does turning the thermostat back when I’m out really save money?', a: 'Yes. According to the U.S. Department of Energy, turning it back 7°F to 10°F for 8 hours a day can save as much as 10% a year on heating and cooling.' },
+  { q: 'Do ceiling fans lower my energy bill?', a: 'They can. A ceiling fan lets you raise the thermostat about 4°F without feeling warmer, according to the U.S. Department of Energy. Fans cool people, not rooms, so switch them off when you leave.' },
+];

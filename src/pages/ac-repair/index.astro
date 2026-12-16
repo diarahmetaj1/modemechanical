@@ -1,0 +1,91 @@
+---
+// AC repair (all of New York City, Manhattan and Brooklyn first). Same structure and design as the
+// mini-split and boiler repair pages. /hvac-repair/ stays the general AC and heating repair page.
+// Keep every claim true: no prices, response times or guarantees beyond what the business confirmed.
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FaqAccordion from '../../components/islands/FaqAccordion';
+import { seo } from '../../data/seo';
+import { faqSchema, serviceSchema } from '../../data/schema';
+import { acFeatures, acProblems } from '../../data/features';
+import { acRepairFaq } from '../../data/faq';
+import { repairSteps } from '../../data/process';
+import { business } from '../../data/site';
+import { areas, areaHref } from '../../data/areas';
+const page = seo.acRepair;
+const path = '/ac-repair/';
+const service = serviceSchema({ name: 'Air Conditioning Repair', description: page.description, path });
+const order = ['manhattan', 'brooklyn'];
+const listed = [...areas].sort((a, b) => (order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99));
+---
+<ServiceLayout seo={page} crumb="AC Repair" path={path} showAreas={false} extraSchema={[service, faqSchema(acRepairFaq)]}
+  lede="No cooling, water on the floor or ice on the lines? 24/7 service across NYC and a written price before any work starts."
+  ctaTitle="Need AC Repair? We’re Available 24/7">
+  <section class="alinks">
+    <p class="lead">When the air conditioning stops in a New York summer, a hot apartment can’t wait. Mode Mechanical provides AC repair across Manhattan, Brooklyn and the rest of New York City, 24/7 at <a href={business.phoneHref}>{business.phoneDisplay}</a>.</p>
+    <p>We repair central air split systems, ductless mini-splits and commercial rooftop units, from brownstones and pre-war apartments to offices and restaurants.</p>
+    <p>A licensed technician finds the cause before replacing anything. You get a written price before any work starts, and in most cases we can be there the same day or the next day. Ductless system? See <a href="/mini-split-repair/">mini-split repair</a>. Heating problem? See <a href="/hvac-repair/">AC and heating repair</a>.</p>
+  </section>
+
+  <section>
+    <h2>Common AC Problems We Fix</h2>
+    <ul class="aprob">
+      {acProblems.map((p) => (
+        <li data-reveal="fade-up">
+          <h3>{p.title}</h3>
+          <p><strong>Usual cause:</strong> {p.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="asafe"><strong>Burning smell, smoke or a breaker that trips right away?</strong> Switch the system off at the breaker and call us before using it again.</p>
+    <p class="alinks">Want to check a few things yourself first? Read <a href="/articles/why-is-my-ac-not-cooling/">why your AC is not cooling</a>.</p>
+  </section>
+
+  <section>
+    <h2>Why Choose Mode Mechanical for AC Repair in NYC</h2>
+    <FeatureGrid items={acFeatures} cols={2} />
+  </section>
+
+  <section>
+    <h2>Our AC Repair Process</h2>
+    <ProcessSteps steps={repairSteps} />
+  </section>
+
+  <section class="alinks">
+    <h2>AC Repair in New York City Buildings</h2>
+    <ul class="anotes">
+      <li><strong>Rooftop condensers.</strong> Many NYC outdoor units sit on the roof. We plan roof access with the building before the visit and bring what the job needs.</li>
+      <li><strong>Co-ops and condos.</strong> We coordinate with the super or managing agent and work within the building’s rules on hours and elevators.</li>
+      <li><strong>Drains inside walls and ceilings.</strong> In apartments, a clogged condensate drain often shows up as a stain on the ceiling below. Clearing it early prevents water damage.</li>
+      <li><strong>Older systems and R-22.</strong> Systems installed before about 2010 may use R-22, a refrigerant that is no longer produced. When a repair needs refrigerant, replacement often makes more sense, and we give you both options in writing.</li>
+      <li><strong>Heatwaves.</strong> On the hottest days every system works harder. A yearly <a href="/hvac-maintenance/">AC tune-up</a> in spring cleans the coils and drain and catches weak parts before the first heatwave.</li>
+    </ul>
+    <p>When repair no longer makes sense, we also <a href="/hvac-installation/">install new central air, heat pumps and ductless systems</a>.</p>
+  </section>
+
+  <section class="alinks">
+    <h2>AC Repair Across New York City</h2>
+    <p>We repair air conditioning {listed.map((a, i) => <>{i > 0 && (i === listed.length - 1 ? ' and ' : ', ')}<a href={areaHref(a)}>{a.inName}</a></>)}. See all <a href="/service-areas/">service areas</a>, or call <a href={business.phoneHref}>{business.phoneDisplay}</a> to check your address.</p>
+  </section>
+
+  <section>
+    <h2>AC Repair Questions</h2>
+    <FaqAccordion client:visible items={acRepairFaq} />
+  </section>
+
+  <Fragment slot="cta">
+    <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a> any time, day or night, for AC repair in Manhattan, Brooklyn and across New York City. You’ll get a written price before any work starts. Not urgent? Book a repair or a yearly tune-up online.</p>
+  </Fragment>
+</ServiceLayout>
+<style>
+  .aprob { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .aprob li { max-width: none; padding: 20px 22px; border-radius: var(--radius-md); background: var(--paper); box-shadow: inset 3px 0 0 var(--cool); }
+  .aprob h3 { font-size: 1.1rem; margin: 0 0 6px; }
+  .aprob p { margin: 0; font-size: .97rem; }
+  .asafe { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius-md); background: var(--ice); color: var(--ink); }
+  .anotes { display: grid; gap: 12px; }
+  .anotes strong { color: var(--ink); }
+  .alinks a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) { .aprob { grid-template-columns: 1fr; } }
+</style>

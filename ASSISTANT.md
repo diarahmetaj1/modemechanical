@@ -8,7 +8,7 @@ It has three setups:
 
 | | **Free mode** (default) | **Free AI** (Google Gemini) | **Paid AI** (Anthropic Claude) |
 | --- | --- | --- | --- |
-| Cost | **$0**, no account | **$0** on Gemini's free tier | About $0.0005 per answer |
+| Cost | **$0**, no account | **$0** on Gemini's free tier | About $0.001 per answer |
 | Setup | None | A Google AI Studio key | An Anthropic key and spend limit |
 | Server | None: runs in the browser | One Vercel Function | One Vercel Function |
 | Privacy | Typing never leaves the browser | Sent to Google, which may use free-tier messages to improve its products | Sent to Anthropic |
@@ -75,7 +75,7 @@ Things to know:
 
 Claude writes each reply, combining several pages, following up on earlier messages, and gathering
 the service request in conversation. It stays limited to the website's content and rules, and costs
-about $0.0005 per answer. With both keys set, Gemini is used unless `ASSISTANT_PROVIDER=anthropic`.
+about $0.001 per answer. With both keys set, Gemini is used unless `ASSISTANT_PROVIDER=anthropic`.
 The architecture, security and monitoring below apply to both AI setups. Swap "Anthropic" for "Google"
 when using Gemini.
 
@@ -101,7 +101,7 @@ mount.tsx → AssistantPanel  (lazy chunk)      api/assistant.ts
 Markdown.tsx (safe subset, link allowlist)
 ```
 
-**Knowledge, not a vector database.** The whole site is about 61,000 characters (roughly 15,000
+**Knowledge, not a vector database.** The whole site is about 84,000 characters (roughly 21,000
 tokens). That fits in every request, so the assistant always sees all of it: no retrieval step that
 could miss the right passage, no embeddings, no extra service. `scripts/build-knowledge.mjs` reads
 the built pages in `dist/` (exactly what visitors see), keeps the text inside `<main>`, drops repeated
@@ -121,9 +121,9 @@ token). The rest of the code doesn't know which provider it talks to: `provider-
 only file that does. Switching providers means writing one file with the same `stream()` interface.
 
 **Costs** (Haiku 5.5: $0.10 per million input tokens, $0.50 per million output tokens; check
-current pricing). A typical answer with the cached knowledge is about $0.0005–0.001; the worst case (cache
-cold, long conversation) is about $0.003. The default daily cap of 2,000 replies bounds the spend at
-roughly $1–6 per day. Each reply is logged with its token counts and estimated cost (see Monitoring).
+current pricing). A typical answer with the cached knowledge is about $0.0007–0.0015; the worst case (cache
+cold, long conversation) is about $0.004. The default daily cap of 2,000 replies bounds the spend at
+roughly $1.5–8 per day. Each reply is logged with its token counts and estimated cost (see Monitoring).
 
 ### Security and privacy
 

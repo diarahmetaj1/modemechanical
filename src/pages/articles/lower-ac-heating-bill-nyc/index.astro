@@ -1,0 +1,92 @@
+---
+// Article: how to lower AC and heating bills in NYC homes and apartments. Leads to maintenance.
+// Figures are from the U.S. Department of Energy (energy.gov, Energy Saver) and say so on the page.
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import FaqAccordion from '../../../components/islands/FaqAccordion';
+import RelatedArticles from '../../../components/RelatedArticles.astro';
+import { seo } from '../../../data/seo';
+import { articleSchema, faqSchema } from '../../../data/schema';
+import { lowerBillFaq } from '../../../data/faq';
+import { articleByPath, formatDate } from '../../../data/articles';
+import { business } from '../../../data/site';
+const page = seo.lowerBill;
+const path = '/articles/lower-ac-heating-bill-nyc/';
+const art = articleByPath(path);
+const schema = articleSchema({ headline: page.h1, description: page.description, path, image: page.ogImage, published: art.published, updated: art.updated });
+---
+<ServiceLayout seo={page} crumb="Lower Your Energy Bill" path={path} parent={{ name: 'Articles', path: '/articles/' }} showAreas={false} extraSchema={[schema, faqSchema(lowerBillFaq)]}
+  lede="Simple, proven ways to pay less for cooling in summer and heating in winter, in a New York City house or apartment."
+  ctaTitle="Book a Tune-Up Before the Next Season">
+  <section class="glinks">
+    <p class="gmeta">Updated <time datetime={art.updated}>{formatDate(art.updated)}</time> · By {business.name}, licensed HVAC contractor in Brooklyn</p>
+    <p class="lead">Heating and cooling are usually the biggest part of a home’s energy use. The good news: the cheapest savings don’t need new equipment. They come from keeping the system clean, setting the thermostat sensibly and stopping heat from getting in (in summer) or out (in winter). The figures below are from the U.S. Department of Energy.</p>
+  </section>
+
+  <section>
+    <h2>1. Keep the Filters Clean</h2>
+    <p>A clogged filter makes the blower push air through a wall of dust. According to the U.S. Department of Energy, replacing a dirty, clogged filter with a clean one can lower an air conditioner’s energy use by 5% to 15%.</p>
+    <ul class="glist">
+      <li><strong>Central air and furnaces:</strong> check the filter monthly in heavy use and replace it every 1–3 months.</li>
+      <li><strong>Mini-splits:</strong> rinse the washable filters behind the front panel every few weeks in peak season.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Set the Thermostat Smarter</h2>
+    <ul class="glist">
+      <li><strong>Summer:</strong> 78°F when you’re home and need cooling, higher when you’re out (U.S. Department of Energy).</li>
+      <li><strong>Winter:</strong> 68°F while you’re awake and home, lower while you sleep or are away.</li>
+      <li><strong>Set it back:</strong> turning the thermostat back 7°F to 10°F for 8 hours a day can save as much as 10% a year on heating and cooling.</li>
+      <li><strong>Don’t crank it:</strong> setting it much lower or higher doesn’t cool or heat the room faster. It just overshoots and costs more.</li>
+    </ul>
+    <p>A programmable or smart thermostat does this for you. Keep lamps, TVs and other heat sources away from it, or it will think the room is warmer than it is and run the AC longer.</p>
+  </section>
+
+  <section>
+    <h2>3. Block the Sun in Summer</h2>
+    <p>Sunlight through windows heats a room fast, especially in top-floor and south- or west-facing apartments. Close the blinds or curtains on sunny windows during the day, and open them again in winter to let free heat in.</p>
+  </section>
+
+  <section>
+    <h2>4. Use Ceiling Fans the Right Way</h2>
+    <p>A ceiling fan lets you raise the thermostat about 4°F without feeling warmer, according to the U.S. Department of Energy. Fans cool people, not rooms, so switch them off when you leave the room.</p>
+  </section>
+
+  <section>
+    <h2>5. Help the Outdoor Unit Breathe</h2>
+    <p>The outdoor unit gets rid of your home’s heat. Keep leaves, bags, plants and stored items away from it, keep snow clear around heat pumps in winter, and have the coil cleaned once a year, especially on dusty rooftops.</p>
+  </section>
+
+  <section>
+    <h2>6. Seal the Leaks You Can Find</h2>
+    <p>Gaps around window AC units, old windows and doors let cooled or heated air escape. Weatherstripping and caulk are inexpensive. In houses with central air, leaky ductwork in attics or crawl spaces wastes a lot of cooling too.</p>
+  </section>
+
+  <section>
+    <h2>NYC Apartments: Steam Heat Too Hot?</h2>
+    <p>Many pre-war buildings run steam heat that leaves some apartments overheated, and opening a window wastes the building’s fuel. With the building’s permission, a thermostatic vent on a one-pipe steam radiator lets you control that radiator. Our <a href="/radiator-problems/">radiator guide</a> explains how steam heat works.</p>
+  </section>
+
+  <section class="glinks">
+    <h2>7. Get a Yearly Tune-Up</h2>
+    <p>Dirty coils, a slow drain or a weak part make a system work harder long before it breaks down. A yearly <a href="/hvac-maintenance/">HVAC tune-up</a>, in spring for cooling and fall for heating, cleans the coils and drain and checks the refrigerant and electrical parts. If your system is old and inefficient, ask about a <a href="/hvac-installation/">new heat pump or ductless system</a>.</p>
+    <p>Questions about your system? Call <a href={business.phoneHref}>{business.phoneDisplay}</a>.</p>
+  </section>
+
+  <section>
+    <h2>Energy Saving Questions</h2>
+    <FaqAccordion client:visible items={lowerBillFaq} />
+  </section>
+
+  <RelatedArticles current={path} />
+
+  <Fragment slot="cta">
+    <p>A yearly tune-up keeps your system efficient and catches problems before they become breakdowns. Book online or call <a href={business.phoneHref}>{business.phoneDisplay}</a>. You’ll get a written price before any work starts.</p>
+  </Fragment>
+</ServiceLayout>
+<style>
+  .gmeta { font-size: .9rem; margin-bottom: 18px; }
+  .glist { display: grid; gap: 12px; }
+  .glist strong { color: var(--ink); }
+  .glinks a, section a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

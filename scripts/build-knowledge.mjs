@@ -14,7 +14,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 // Most general pages first, so shared blocks are kept on the page where they belong.
 const PAGES = [
-  '/', '/hvac-repair/', '/boiler-repair/', '/mini-split-repair/', '/radiator-problems/', '/hvac-installation/', '/hvac-maintenance/', '/about-us/', '/projects/', '/contact/',
+  '/', '/hvac-repair/', '/ac-repair/', '/boiler-repair/', '/mini-split-repair/', '/radiator-problems/', '/articles/', '/articles/why-is-my-ac-not-cooling/', '/articles/mini-split-error-codes/', '/articles/lower-ac-heating-bill-nyc/', '/hvac-installation/', '/hvac-maintenance/', '/about-us/', '/projects/', '/contact/',
   '/service-areas/', '/hvac-brooklyn-ny/', '/hvac-queens-ny/', '/hvac-manhattan-ny/', '/hvac-bronx-ny/',
   '/hvac-staten-island-ny/', '/hvac-long-island-ny/', '/hvac-westchester-ny/',
 ];
@@ -206,11 +206,11 @@ ${facts}
 
 ## Services
 
-${group(['/hvac-repair/', '/boiler-repair/', '/mini-split-repair/', '/hvac-installation/', '/hvac-maintenance/'])}
+${group(['/hvac-repair/', '/ac-repair/', '/boiler-repair/', '/mini-split-repair/', '/hvac-installation/', '/hvac-maintenance/'])}
 
 ## Guides
 
-${group(['/radiator-problems/'])}
+${group(['/articles/', '/articles/why-is-my-ac-not-cooling/', '/articles/mini-split-error-codes/', '/articles/lower-ac-heating-bill-nyc/', '/radiator-problems/'])}
 
 ## Service areas
 

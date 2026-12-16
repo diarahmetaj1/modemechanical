@@ -4,6 +4,7 @@
 // General technical guidance only; the only company claims are the contact details and 24/7 calls.
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 import FaqAccordion from '../../components/islands/FaqAccordion';
+import RelatedArticles from '../../components/RelatedArticles.astro';
 import { seo } from '../../data/seo';
 import { BUSINESS_ID } from '../../data/schema';
 import { radiatorFaq } from '../../data/faq';
@@ -25,7 +26,7 @@ const faqSchema = {
   mainEntity: radiatorFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<ServiceLayout seo={page} crumb="Radiator Guide" path={path} showAreas={false} extraSchema={[article, faqSchema]}
+<ServiceLayout seo={page} crumb="Radiator Guide" path={path} parent={{ name: 'Articles', path: '/articles/' }} showAreas={false} extraSchema={[article, faqSchema]}
   lede="A plain guide to steam and hot-water radiators in New York City homes and apartments: what the banging means, what you can check, and when to call."
   ctaTitle="Still Banging or Cold? Call Us 24/7">
   <section class="glinks">
@@ -102,6 +103,8 @@ const faqSchema = {
     <h2>Radiator Questions</h2>
     <FaqAccordion client:visible items={radiatorFaq} />
   </section>
+
+  <RelatedArticles current={path} />
 
   <Fragment slot="cta">
     <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a> any time, day or night. A licensed technician will find the cause and give you a written price before any work starts. Not urgent? Book a visit or a yearly boiler service online.</p>

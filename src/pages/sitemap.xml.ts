@@ -4,7 +4,7 @@ import type { APIRoute } from 'astro';
 import { areas, areaHref } from '../data/areas';
 
 const PAGES = [
-  '/', '/hvac-repair/', '/boiler-repair/', '/mini-split-repair/', '/radiator-problems/', '/hvac-installation/', '/hvac-maintenance/', '/service-areas/',
+  '/', '/hvac-repair/', '/boiler-repair/', '/ac-repair/', '/mini-split-repair/', '/radiator-problems/', '/articles/', '/articles/why-is-my-ac-not-cooling/', '/articles/mini-split-error-codes/', '/articles/lower-ac-heating-bill-nyc/', '/hvac-installation/', '/hvac-maintenance/', '/service-areas/',
   ...areas.map(areaHref), '/projects/', '/about-us/', '/contact/',
   '/privacy-policy/',
 ];

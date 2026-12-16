@@ -1,0 +1,102 @@
+---
+// Article: mini-split error codes and blinking lights (Mitsubishi Electric, Daikin, Fujitsu, LG).
+// Leads to the mini-split repair page, the site's strongest page in Search Console.
+// Codes are common examples only; meanings differ between model series, and the page says so.
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import FaqAccordion from '../../../components/islands/FaqAccordion';
+import RelatedArticles from '../../../components/RelatedArticles.astro';
+import { seo } from '../../../data/seo';
+import { articleSchema, faqSchema } from '../../../data/schema';
+import { miniSplitCodesFaq } from '../../../data/faq';
+import { articleByPath, formatDate } from '../../../data/articles';
+import { business } from '../../../data/site';
+const page = seo.miniSplitCodes;
+const path = '/articles/mini-split-error-codes/';
+const art = articleByPath(path);
+const schema = articleSchema({ headline: page.h1, description: page.description, path, image: page.ogImage, published: art.published, updated: art.updated });
+---
+<ServiceLayout seo={page} crumb="Mini-Split Error Codes" path={path} parent={{ name: 'Articles', path: '/articles/' }} showAreas={false} extraSchema={[schema, faqSchema(miniSplitCodesFaq)]}
+  lede="A blinking light or a code on your ductless unit is its way of telling you what’s wrong. Here’s how to read it, by brand, and what to do next."
+  ctaTitle="Mini-Split Showing a Code? Call Us 24/7">
+  <section class="glinks">
+    <p class="gmeta">Updated <time datetime={art.updated}>{formatDate(art.updated)}</time> · By {business.name}, licensed HVAC contractor in Brooklyn</p>
+    <p class="lead">Every mini-split checks itself while it runs. When a sensor reads something out of range, the indoor and outdoor units stop talking, or a part fails, the system stops or limits itself and shows an error: a blinking light on the indoor unit, a code on its display, or a code you read with the remote. Write the code down before you do anything else. It is the fastest way for a technician to find the fault.</p>
+  </section>
+
+  <section>
+    <h2>First: Write Down Three Things</h2>
+    <ol class="gsteps">
+      <li><strong>The brand and model number.</strong> It’s on a label on the side or under the front panel of the indoor unit.</li>
+      <li><strong>The code or the blink pattern.</strong> Which light blinks, how many times, and how long the pause is before it repeats.</li>
+      <li><strong>What happened before.</strong> A power cut, a storm, a filter cleaning, water dripping, ice on the outdoor unit.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How Each Brand Shows a Fault</h2>
+    <h3>Mitsubishi Electric</h3>
+    <p>On many wall units the operation light blinks in a pattern, and the remote’s check function shows a code. Common examples: <strong>E6</strong> or <strong>E7</strong> (communication between the indoor and outdoor units), <strong>P8</strong> (pipe temperature), and codes starting with <strong>U</strong> (outdoor unit faults).</p>
+    <h3>Daikin</h3>
+    <p>Daikin codes are a letter and a number, read on the remote’s check function. The letter points to the area: <strong>A</strong> is the indoor unit, <strong>E, F, H, J, L</strong> and <strong>P</strong> are the outdoor unit, and <strong>U</strong> is the system. Common examples: <strong>U4</strong> (indoor-outdoor communication), <strong>A5</strong> (freeze protection or high-pressure control), <strong>E7</strong> (outdoor fan motor) and <strong>L5</strong> (compressor overcurrent).</p>
+    <h3>Fujitsu</h3>
+    <p>Fujitsu units usually show a fault by blinking the operation, timer and economy lights in a pattern. Count the blinks of each light, then look up the pattern in the manual for your model.</p>
+    <h3>LG</h3>
+    <p>Many LG units show <strong>CH</strong> and a number on the indoor display. Common examples: <strong>CH01</strong> (room temperature sensor), <strong>CH02</strong> (indoor coil sensor), <strong>CH05</strong> (indoor-outdoor communication), <strong>CH38</strong> (low refrigerant) and <strong>CH61</strong> (outdoor coil too hot).</p>
+    <p class="gnote"><strong>Codes differ between model series,</strong> even within one brand. Use these as a guide, and check the manual for your exact model number before acting on a code.</p>
+  </section>
+
+  <section>
+    <h2>What the Most Common Codes Usually Mean</h2>
+    <ul class="glist">
+      <li><strong>Communication error.</strong> The indoor and outdoor units can’t exchange signals: a loose or damaged wire between them, a power problem at the outdoor unit, or a failed control board.</li>
+      <li><strong>Sensor (thermistor) fault.</strong> A temperature sensor reads open or shorted. The sensor or its wiring usually needs replacing.</li>
+      <li><strong>Freeze protection.</strong> The indoor coil got too cold, usually from dirty filters, a dirty blower wheel or low refrigerant.</li>
+      <li><strong>High pressure or overheating.</strong> The system can’t release heat: a dirty outdoor coil, a blocked outdoor unit or a failing outdoor fan.</li>
+      <li><strong>Low refrigerant.</strong> There is a leak. Refrigerant isn’t used up, so it needs to be found and repaired, not just topped up.</li>
+      <li><strong>Drain or float switch.</strong> On ceiling cassettes and ducted units, the condensate can’t drain, so the unit stops to protect the ceiling.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What You Can Safely Try</h2>
+    <ol class="gsteps">
+      <li>Switch the system off at the breaker or outdoor disconnect, wait 5 minutes, and switch it back on. This clears a code caused by a power blip.</li>
+      <li>Rinse the washable filters and let them dry before putting them back.</li>
+      <li>Clear snow, leaves or anything blocking the outdoor unit.</li>
+      <li>If the same code comes back, stop resetting it. Repeated resets don’t fix the cause and can damage the compressor.</li>
+    </ol>
+    <p>Not every light is a fault: many units have a filter reminder light, and in winter the outdoor unit pauses to defrost and may steam for a few minutes. That’s normal.</p>
+  </section>
+
+  <section class="glinks">
+    <h2>When to Call a Technician</h2>
+    <ul class="glist">
+      <li>The code comes back after a reset.</li>
+      <li>The code points to refrigerant, the compressor, a control board or communication.</li>
+      <li>Water is dripping from the indoor unit, or ice keeps forming.</li>
+      <li>You smell burning or the breaker trips. Switch the unit off at the breaker.</li>
+    </ul>
+    <p>We repair Mitsubishi Electric, Daikin, Fujitsu and LG ductless systems across Manhattan, Brooklyn and the rest of New York City. Note the code and see <a href="/mini-split-repair/">mini-split repair</a>, or call <a href={business.phoneHref}>{business.phoneDisplay}</a>, 24/7.</p>
+  </section>
+
+  <section>
+    <h2>Error Code Questions</h2>
+    <FaqAccordion client:visible items={miniSplitCodesFaq} />
+  </section>
+
+  <RelatedArticles current={path} />
+
+  <Fragment slot="cta">
+    <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a> with the brand and the code, any time, day or night. A licensed technician will find the cause and give you a written price before any work starts.</p>
+  </Fragment>
+</ServiceLayout>
+<style>
+  .gmeta { font-size: .9rem; margin-bottom: 18px; }
+  .glist { display: grid; gap: 12px; }
+  .glist strong, .gsteps strong { color: var(--ink); }
+  .gsteps { display: grid; gap: 10px; padding-left: 1.4em; }
+  .gsteps li { max-width: 72ch; }
+  h3 { font-size: 1.2rem; margin: 24px 0 6px; }
+  .gnote { margin-top: 18px; padding: 16px 20px; border-radius: var(--radius-md); background: var(--ice); color: var(--ink); }
+  .glinks a { color: var(--cool-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>

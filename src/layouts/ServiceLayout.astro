@@ -8,12 +8,13 @@ import CtaBox from '../components/CtaBox.astro';
 import { business } from '../data/site';
 import { areas, areaHref } from '../data/areas';
 import type { PageSeo } from '../data/seo';
-interface Props { seo: PageSeo; crumb: string; path: string; lede?: string; extraSchema?: Record<string, unknown>[]; showAreas?: boolean; ctaTitle?: string }
-const { seo, crumb, path, lede, extraSchema, showAreas = true, ctaTitle } = Astro.props;
+// parent: an optional middle breadcrumb level (Articles) shown in the banner and the breadcrumb schema.
+interface Props { seo: PageSeo; crumb: string; path: string; lede?: string; extraSchema?: Record<string, unknown>[]; showAreas?: boolean; ctaTitle?: string; parent?: { name: string; path: string } }
+const { seo, crumb, path, lede, extraSchema, showAreas = true, ctaTitle, parent } = Astro.props;
 const service = crumb.replace(/^HVAC /, '').toLowerCase();
 ---
-<BaseLayout seo={seo} breadcrumb={[{ name: crumb, path }]} extraSchema={extraSchema}>
-  <PageBanner h1={seo.h1} crumb={crumb} lede={lede} />
+<BaseLayout seo={seo} breadcrumb={[...(parent ? [parent] : []), { name: crumb, path }]} extraSchema={extraSchema}>
+  <PageBanner h1={seo.h1} crumb={crumb} lede={lede} parent={parent} />
   <section class="section">
     <div class="container svc">
       <aside class="svc__aside">
